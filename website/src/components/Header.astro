@@ -27,11 +27,7 @@ const pathname = Astro.url.pathname
 <lg-site-menu {...stylex.props(layout.contents)}>
   <header {...stylex.props(styles.header)}>
     <div {...stylex.props(styles.inner)}>
-      <a
-        href="/"
-        data-prerender={pathname === '/' ? undefined : ''}
-        {...stylex.props(styles.brand, focus.outer)}
-      >
+      <a href="/" data-prerender {...stylex.props(styles.brand, focus.outer)}>
         <Logo />
         <span {...stylex.props(styles.brandText)}>superlight</span>
       </a>
@@ -40,7 +36,7 @@ const pathname = Astro.url.pathname
           <a
             href={link.href}
             aria-current={link.href === pathname ? 'page' : undefined}
-            data-prerender={link.href === pathname ? undefined : ''}
+            data-prerender
             {...stylex.props(styles.link, styles.hideSmall, focus.inset)}
           >
             {link.label}
@@ -96,7 +92,7 @@ const pathname = Astro.url.pathname
           <a
             href={link.href}
             aria-current={link.href === pathname ? 'page' : undefined}
-            data-prerender={link.external || link.href === pathname ? undefined : ''}
+            data-prerender
             target={link.external ? '_blank' : undefined}
             rel={link.external ? 'noopener' : undefined}
             {...stylex.props(styles.menuLink, focus.inset)}
