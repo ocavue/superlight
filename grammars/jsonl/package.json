@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/jsonl",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "JSON Lines grammar for Lezer",
   "license": "MIT",
   "repository": {

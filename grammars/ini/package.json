@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/ini",
   "type": "module",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "INI grammar for Lezer",
   "license": "MIT",
   "repository": {

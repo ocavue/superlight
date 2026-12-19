@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/graphql",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "GraphQL grammar for Lezer",
   "license": "MIT",
   "repository": {
