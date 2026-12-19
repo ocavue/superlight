@@ -1,0 +1,26 @@
+// Editor settings for this workspace
+{
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.rulers": [80, 100],
+  "editor.fontFamily": "\"Fira Code\", monospace",
+
+  /* Files that the explorer hides */
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.env": false, // show the local environment
+  },
+
+  // Use a bundled formatter for each language
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": null,
+  },
+
+  "window.zoomLevel": -0.5,
+  "search.maxResults": 2e4,
+}

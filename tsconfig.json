@@ -299,6 +299,9 @@
       "path": "./grammars/json5/tsconfig.json"
     },
     {
+      "path": "./grammars/jsonc/tsconfig.json"
+    },
+    {
       "path": "./grammars/jsonnet/tsconfig.json"
     },
     {
