@@ -1,0 +1,46 @@
+---
+import '../../styles/prose.css'
+
+import * as stylex from '@stylexjs/stylex'
+import { render, type CollectionEntry } from 'astro:content'
+
+import CopyIconButton from '../../components/CopyIconButton.astro'
+import DocsNav from '../../components/DocsNav.astro'
+import Layout from '../../layouts/Layout.astro'
+import { docGroups } from '../../lib/docs.ts'
+import { docsStyles as styles } from '../../styles/pages/docs.styles.ts'
+
+interface Props {
+  doc: CollectionEntry<'docs'>
+}
+
+export function getStaticPaths() {
+  return docGroups
+    .flatMap((group) => group.docs)
+    .map((doc) => ({ params: { id: doc.id }, props: { doc } }))
+}
+
+const { doc } = Astro.props
+const { Content } = await render(doc)
+---
+
+<Layout title={`${doc.data.title} · superlight`} description={doc.data.description}>
+  <div {...stylex.props(styles.page)}>
+    <DocsNav groups={docGroups} current={doc.id} />
+    <main id="main" {...stylex.props(styles.main)}>
+      <h1 {...stylex.props(styles.title)}>{doc.data.title}</h1>
+      <lg-code-blocks class:list={['prose', stylex.props(styles.prose).className]}>
+        <Content />
+        <template>
+          <div {...stylex.props(styles.copy)}>
+            <CopyIconButton text="" label="Copy code" />
+          </div>
+        </template>
+      </lg-code-blocks>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import '../../client/code-blocks.ts'
+</script>

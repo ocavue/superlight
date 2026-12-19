@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "@aria-ui/core": "catalog:",
+    "@astrojs/markdown-satteri": "catalog:",
     "@lezer/common": "catalog:",
     "@lezer/highlight": "catalog:",
     "@lucide/astro": "catalog:",

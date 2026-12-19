@@ -186,6 +186,9 @@ catalogs:
     '@aria-ui/core':
       specifier: ^0.2.1
       version: 0.2.1
+    '@astrojs/markdown-satteri':
+      specifier: ^0.5.0
+      version: 0.5.0
     '@changesets/cli':
       specifier: ^3.2.0
       version: 3.2.0
@@ -6914,6 +6917,9 @@ importers:
       '@aria-ui/core':
         specifier: 'catalog:'
         version: 0.2.1
+      '@astrojs/markdown-satteri':
+        specifier: 'catalog:'
+        version: 0.5.0
       '@lezer/common':
         specifier: 'catalog:'
         version: 1.5.7
