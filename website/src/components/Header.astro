@@ -36,6 +36,7 @@ const pathname = Astro.url.pathname
           <a
             href={link.href}
             aria-current={link.href === pathname ? 'page' : undefined}
+            data-prerender={link.href === pathname ? undefined : ''}
             {...stylex.props(styles.link, styles.hideSmall, focus.inset)}
           >
             {link.label}
@@ -91,6 +92,7 @@ const pathname = Astro.url.pathname
           <a
             href={link.href}
             aria-current={link.href === pathname ? 'page' : undefined}
+            data-prerender={link.external || link.href === pathname ? undefined : ''}
             target={link.external ? '_blank' : undefined}
             rel={link.external ? 'noopener' : undefined}
             {...stylex.props(styles.menuLink, focus.inset)}
