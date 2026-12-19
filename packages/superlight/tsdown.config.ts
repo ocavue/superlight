@@ -1,9 +1,10 @@
 import { defineConfig, type UserConfig } from 'tsdown'
 
-const config: UserConfig = defineConfig({
-  entry: ['src/index.ts', 'src/core.ts', 'src/langs/*.ts', 'src/themes/*.ts'],
-  dts: true,
-  fixedExtension: false,
-})
+const entry = ['src/index.ts', 'src/core.ts', 'src/langs/*.ts', 'src/themes/*.ts']
+
+const config: UserConfig[] = defineConfig([
+  { entry, dts: false, fixedExtension: false },
+  { entry, dts: { dtsOnly: true }, fixedExtension: false },
+])
 
 export default config
