@@ -12,16 +12,26 @@ interface Link {
   href: string
   label: string
   external?: boolean
+  section?: string
 }
 
 const LINKS: Link[] = [
-  { href: '/quick-start/', label: 'Quick start' },
+  { href: '/docs/quick-start/', label: 'Docs', section: '/docs/' },
   { href: '/languages/', label: 'Languages' },
   { href: '/themes/', label: 'Themes' },
   { href: '/playground/', label: 'Playground' },
 ]
 
+const MENU_LINKS: Link[] = [...LINKS, { href: REPO_URL, label: 'GitHub', external: true }]
+
 const pathname = Astro.url.pathname
+
+function getCurrent(link: Link): 'page' | 'true' | undefined {
+  if (link.href === pathname) {
+    return 'page'
+  }
+  return link.section && pathname.startsWith(link.section) ? 'true' : undefined
+}
 ---
 
 <lg-site-menu {...stylex.props(layout.contents)}>
@@ -35,7 +45,7 @@ const pathname = Astro.url.pathname
         {LINKS.map((link) => (
           <a
             href={link.href}
-            aria-current={link.href === pathname ? 'page' : undefined}
+            aria-current={getCurrent(link)}
             data-prerender
             {...stylex.props(styles.link, styles.hideSmall, focus.inset)}
           >
@@ -87,11 +97,11 @@ const pathname = Astro.url.pathname
       <Icon name="close" />
     </button>
     <ol {...stylex.props(styles.menuList)}>
-      {[...LINKS, { href: REPO_URL, label: 'GitHub', external: true }].map((link, index) => (
+      {MENU_LINKS.map((link, index) => (
         <li {...stylex.props(styles.menuItem)} style={`--index:${index}`}>
           <a
             href={link.href}
-            aria-current={link.href === pathname ? 'page' : undefined}
+            aria-current={getCurrent(link)}
             data-prerender
             target={link.external ? '_blank' : undefined}
             rel={link.external ? 'noopener' : undefined}

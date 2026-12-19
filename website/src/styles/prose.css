@@ -1,0 +1,106 @@
+.prose {
+  color: var(--prose-muted);
+
+  :where(p, ul, ol, table, .code-block) {
+    margin-block: var(--prose-gap) 0;
+    margin-inline: 0;
+  }
+
+  h2,
+  h3 {
+    margin-block: var(--prose-gap-lg) 0;
+    color: var(--prose-text);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: var(--prose-h2);
+  }
+
+  h3 {
+    font-size: var(--prose-h3);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.25em;
+  }
+
+  li + li {
+    margin-block-start: var(--prose-gap-sm);
+  }
+
+  a {
+    border-radius: var(--prose-radius-sm);
+    color: var(--prose-accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  :is(a, pre):focus-visible {
+    outline: var(--prose-ring) solid var(--prose-accent);
+    outline-offset: var(--prose-ring);
+  }
+
+  :not(pre) > code {
+    padding-inline: var(--prose-gap-xs);
+    border-radius: var(--prose-radius-sm);
+    background-color: var(--prose-sunken);
+    font-family: var(--prose-mono);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--prose-small);
+  }
+
+  th,
+  td {
+    padding: var(--prose-gap-sm);
+    border-block-end: var(--prose-hairline) solid var(--prose-border);
+    text-align: start;
+    vertical-align: baseline;
+  }
+
+  th {
+    color: var(--prose-text);
+  }
+
+  td code {
+    white-space: nowrap;
+  }
+
+  .code-block {
+    position: relative;
+  }
+
+  .diff-added > span {
+    color: var(--prose-accent);
+  }
+
+  .diff-removed > span {
+    color: var(--prose-danger);
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--prose-gap);
+    padding-inline-end: calc(var(--prose-gap) + var(--prose-control));
+    overflow-x: auto;
+    border: var(--prose-hairline) solid var(--prose-border);
+    border-radius: var(--prose-radius-lg);
+    background-color: var(--prose-surface);
+    color: var(--prose-text);
+    font-family: var(--prose-mono);
+    font-size: var(--prose-small);
+    line-height: var(--prose-code-line);
+    tab-size: var(--prose-tab);
+  }
+}
