@@ -28,6 +28,25 @@ async function filterConcurrent(
   return matched
 }
 
+async function runConcurrent<T>(
+  items: T[],
+  callback: (item: T) => Promise<string|undefined>,
+): Promise<void> {
+  const iterator = items.values()
+  let total = items.length
+  let current = 0
+  await Promise.all(
+    Array.from({ length: CONCURRENCY }, async () => {
+      for (const item of iterator) {
+        const result = await callback(item)
+
+        current +=1
+        console.log(`[${current}/${total}] ${result ?? ''}`)
+      }
+    }),
+  )
+}
+
 async function getPublicPackageNames(): Promise<string[]> {
   const { stdout } = await x('pnpm', ['list', '-r', '--depth', '-1', '--json'], {
     throwOnError: true,
