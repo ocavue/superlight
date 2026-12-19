@@ -15,4 +15,5 @@ temp
 .turbo
 .temp
 
-.astro
+**/.astro/*
+!**/.astro/*.d.ts
