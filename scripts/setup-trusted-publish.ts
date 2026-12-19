@@ -10,27 +10,9 @@ function run(command: string, ...args: string[]) {
   return x(command, args, { nodeOptions: { stdio: 'inherit' }, throwOnError: true })
 }
 
-async function filterConcurrent(
-  names: string[],
-  predicate: (name: string) => Promise<boolean>,
-): Promise<string[]> {
-  const matched: string[] = []
-  const iterator = names.values()
-  await Promise.all(
-    Array.from({ length: CONCURRENCY }, async () => {
-      for (const name of iterator) {
-        if (await predicate(name)) {
-          matched.push(name)
-        }
-      }
-    }),
-  )
-  return matched
-}
-
 async function runConcurrent<T>(
   items: T[],
-  callback: (item: T) => Promise<string|undefined>,
+  callback: (item: T) => Promise<string | undefined>,
 ): Promise<void> {
   const iterator = items.values()
   let total = items.length
@@ -40,7 +22,7 @@ async function runConcurrent<T>(
       for (const item of iterator) {
         const result = await callback(item)
 
-        current +=1
+        current += 1
         console.log(`[${current}/${total}] ${result ?? ''}`)
       }
     }),
@@ -95,9 +77,7 @@ async function publishNewPackages(names: string[]): Promise<void> {
       return `${name}: new package`
     }
     return `${name}: already published`
-  }
-  )
-
+  })
 
   console.log(`Found ${newNames.length} new packages.`)
   if (newNames.length === 0) {
@@ -142,13 +122,17 @@ async function isTrusted(name: string): Promise<boolean> {
 }
 
 async function findUntrustedPackages(names: string[]): Promise<string[]> {
-  let current = 0
-  return await filterConcurrent(names, async (name) => {
-    const trusted = await isTrusted(name)
-    current += 1
-    console.log(`[${current}/${names.length}] ${name}: ${trusted ? 'trusted' : 'untrusted'}`)
-    return !trusted
+  const untrusted: string[] = []
+
+  await runConcurrent(names, async (name) => {
+    if (await isTrusted(name)) {
+      return `${name}: trusted`
+    }
+    untrusted.push(name)
+    return `${name}: untrusted`
   })
+
+  return untrusted
 }
 
 async function addTrustedPublisher(name: string): Promise<void> {
