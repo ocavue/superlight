@@ -87,7 +87,18 @@ async function isNewPackage(name: string): Promise<boolean> {
 }
 
 async function publishNewPackages(names: string[]): Promise<void> {
-  const newNames = await filterConcurrent(names, isNewPackage)
+  const newNames: string[] = []
+
+  await runConcurrent(names, async (name) => {
+    if (await isNewPackage(name)) {
+      newNames.push(name)
+      return `${name}: new package`
+    }
+    return `${name}: already published`
+  }
+  )
+
+
   console.log(`Found ${newNames.length} new packages.`)
   if (newNames.length === 0) {
     return
