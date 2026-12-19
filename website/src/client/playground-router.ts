@@ -6,8 +6,8 @@ import {
   type HostElement,
 } from '@aria-ui/core'
 import type { LezerTheme } from 'lezer-themes'
-import { theme as dark } from 'lezer-themes/vitesse-dark'
-import { theme as light } from 'lezer-themes/vitesse-light'
+import { theme as dark } from 'lezer-themes/everforest-dark'
+import { theme as light } from 'lezer-themes/everforest-light'
 
 import type { Language } from '../lib/languages.ts'
 
