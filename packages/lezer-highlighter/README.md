@@ -41,4 +41,4 @@ For bundled languages and themes, use [`superlight`](https://www.npmjs.com/packa
 
 ## License
 
-MIT. See [NOTICE](./NOTICE) for third-party licenses.
+MIT
