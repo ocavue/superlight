@@ -4,30 +4,32 @@ import * as v from 'valibot'
 
 const REPO = 'ocavue/superlight'
 const WORKFLOW_FILE = 'release.yml'
+const CONCURRENCY = 8
 
 function run(command: string, ...args: string[]) {
   return x(command, args, { nodeOptions: { stdio: 'inherit' }, throwOnError: true })
 }
 
-function compareVersions(versionA: string, versionB: string): number {
-  const partsA = versionA.split(/[.-]/)
-  const partsB = versionB.split(/[.-]/)
-  const length = Math.max(partsA.length, partsB.length)
-  for (let i = 0; i < length; i++) {
-    const partA = partsA[i] ?? ''
-    const partB = partsB[i] ?? ''
-    const numA = Number(partA)
-    const numB = Number(partB)
-    const isNumeric = Number.isFinite(numA) && Number.isFinite(numB)
-    const diff = isNumeric ? numA - numB : partA.localeCompare(partB)
-    if (diff !== 0) {
-      return diff
-    }
-  }
-  return 0
+async function runConcurrent<T>(
+  items: T[],
+  callback: (item: T) => Promise<string | undefined>,
+): Promise<void> {
+  const iterator = items.values()
+  const total = items.length
+  let current = 0
+  await Promise.all(
+    Array.from({ length: CONCURRENCY }, async () => {
+      for (const item of iterator) {
+        const result = await callback(item)
+
+        current += 1
+        console.log(`[${current}/${total}] ${result ?? ''}`)
+      }
+    }),
+  )
 }
 
-async function getPublicPackages() {
+async function getPublicPackageNames(): Promise<string[]> {
   const { stdout } = await x('pnpm', ['list', '-r', '--depth', '-1', '--json'], {
     throwOnError: true,
   })
@@ -38,14 +40,13 @@ async function getPublicPackages() {
   const PackagesSchema = v.array(
     v.object({
       name: v.string(),
-      version: v.string(),
       private: v.optional(v.boolean()),
     }),
   )
   return v
     .parse(PackagesSchema, JSON.parse(stdout))
     .filter((pkg) => !pkg.private)
-    .sort((a, b) => compareVersions(a.version, b.version) || a.name.localeCompare(b.name))
+    .map((pkg) => pkg.name)
 }
 
 async function ensureAuth(tool: 'pnpm' | 'npm'): Promise<void> {
@@ -58,24 +59,47 @@ async function ensureAuth(tool: 'pnpm' | 'npm'): Promise<void> {
   await run(tool, 'login')
 }
 
-async function getTrustStatus(name: string) {
-  let result = await x('npm', ['trust', 'list', name, '--json'])
-  if (result.exitCode !== 0 && (result.stderr.includes('EOTP') || result.stdout.includes('EOTP'))) {
-    console.log('2FA required. Complete browser auth to continue...')
-    await x('npm', ['trust', 'list', name], { nodeOptions: { stdio: 'inherit' } })
-    result = await x('npm', ['trust', 'list', name, '--json'])
+async function isNewPackage(name: string): Promise<boolean> {
+  const url = `https://registry.npmjs.org/${name.replace('/', '%2f')}`
+  const { ok, status } = await fetch(url, { method: 'HEAD' })
+  if (!ok && status !== 404) {
+    throw new Error(`Failed to look up ${name}: HTTP ${status}`)
   }
-  const { exitCode, stdout, stderr } = result
-  if (exitCode !== 0) {
-    if (stderr.includes('E404') || stdout.includes('E404')) {
-      return 'not-found'
+  return status === 404
+}
+
+async function publishNewPackages(names: string[]): Promise<void> {
+  const newNames: string[] = []
+
+  await runConcurrent(names, async (name) => {
+    if (await isNewPackage(name)) {
+      newNames.push(name)
+      return `${name}: new package`
     }
+    return `${name}: already published`
+  })
+
+  console.log(`Found ${newNames.length} new packages.`)
+  if (newNames.length === 0) {
+    return
+  }
+  const filters = newNames.flatMap((name) => ['--filter', name])
+  await run('pnpm', 'publish', '-r', '--access', 'public', '--no-git-checks', ...filters)
+}
+
+async function promptForOtp(name: string): Promise<void> {
+  await run('npm', 'trust', 'list', name)
+}
+
+async function isTrusted(name: string): Promise<boolean> {
+  const { exitCode, stdout, stderr } = await x('npm', ['trust', 'list', name, '--json'])
+  if (exitCode !== 0) {
     throw new Error(stderr || stdout || `npm trust list failed for ${name}`)
   }
 
   const trimmed = stdout.trim()
   if (!trimmed) {
-    return 'untrusted'
+    return false
   }
 
   const TrustConfigSchema = v.object({
@@ -84,7 +108,7 @@ async function getTrustStatus(name: string) {
     file: v.optional(v.string()),
     permissions: v.optional(v.array(v.string())),
   })
-  const isTrusted = trimmed
+  return trimmed
     .split(/\n\s*\n/)
     .map((block) => v.parse(TrustConfigSchema, JSON.parse(block)))
     .some((c) => {
@@ -95,11 +119,20 @@ async function getTrustStatus(name: string) {
         (c.permissions?.includes('createPackage') ?? true)
       )
     })
-  return isTrusted ? 'trusted' : 'untrusted'
 }
 
-async function publishPackage(name: string): Promise<void> {
-  await run('pnpm', '--filter', name, 'publish', '--access', 'public', '--no-git-checks')
+async function findUntrustedPackages(names: string[]): Promise<string[]> {
+  const untrusted: string[] = []
+
+  await runConcurrent(names, async (name) => {
+    if (await isTrusted(name)) {
+      return `${name}: trusted`
+    }
+    untrusted.push(name)
+    return `${name}: untrusted`
+  })
+
+  return untrusted
 }
 
 async function addTrustedPublisher(name: string): Promise<void> {
@@ -118,27 +151,21 @@ async function addTrustedPublisher(name: string): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const packages = await getPublicPackages()
-  console.log(`Found ${packages.length} public packages.`)
-
-  await ensureAuth('pnpm')
   await ensureAuth('npm')
+  await ensureAuth('pnpm')
 
-  for (const [i, pkg] of packages.entries()) {
-    await sleep(100)
-    const status = await getTrustStatus(pkg.name)
-    console.log(`[${i + 1}/${packages.length}] ${pkg.name}@${pkg.version}: ${status}`)
+  const names = await getPublicPackageNames()
+  const [firstName] = names
+  if (!firstName) {
+    return
+  }
 
-    if (status === 'trusted') {
-      continue
-    }
+  await publishNewPackages(names)
+  await promptForOtp(firstName)
 
-    if (status === 'not-found') {
-      await publishPackage(pkg.name)
-      await sleep(1000)
-    }
-
-    await addTrustedPublisher(pkg.name)
+  for (const name of await findUntrustedPackages(names)) {
+    await addTrustedPublisher(name)
+    await sleep(2000)
   }
 
   console.log('Done.')
