@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/c3",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "C3 grammar for Lezer",
   "license": "MIT",
   "repository": {

@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/css",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "CSS grammar for Lezer",
   "license": "MIT",
   "repository": {
