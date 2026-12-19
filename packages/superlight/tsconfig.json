@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "references": [
+    {
+      "path": "../lezer-grammars/tsconfig.json"
+    },
+    {
+      "path": "../lezer-highlighter/tsconfig.json"
+    },
+    {
+      "path": "../lezer-themes/tsconfig.json"
+    }
+  ]
+}

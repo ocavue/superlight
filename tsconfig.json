@@ -677,10 +677,16 @@
       "path": "./packages/lezer-grammars/tsconfig.json"
     },
     {
+      "path": "./packages/lezer-highlighter/tsconfig.json"
+    },
+    {
       "path": "./packages/lezer-themes/tsconfig.json"
     },
     {
       "path": "./packages/nesting/tsconfig.json"
+    },
+    {
+      "path": "./packages/superlight/tsconfig.json"
     },
     {
       "path": "./packages/test-utils/tsconfig.json"

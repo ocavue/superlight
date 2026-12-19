@@ -1,6 +1,37 @@
 import type { SyntaxNodeRef, Tree } from '@lezer/common'
-import { getStyleTags, highlightTree, tagHighlighter, type Highlighter } from '@lezer/highlight'
+import { getStyleTags, tagHighlighter, type Highlighter } from '@lezer/highlight'
 import type { LezerThemeRule } from 'lezer-themes'
+import { createHighlighterCoreSync, type Theme } from 'superlight/core'
+import dark from 'superlight/themes/vitesse-dark'
+import light from 'superlight/themes/vitesse-light'
+
+const highlighter = createHighlighterCoreSync({ themes: [light, dark] })
+
+const CODE_OPEN = '<code>'
+const CODE_CLOSE = '</code></pre>'
+
+export interface RenderCodeOptions {
+  theme?: Theme | undefined
+  grammarContextCode?: string | undefined
+}
+
+export function renderCode(code: string, tree: Tree, options?: RenderCodeOptions): string {
+  const theme = options?.theme
+  const html = highlighter.codeToHtml(code, {
+    tree,
+    grammarContextCode: options?.grammarContextCode,
+    ...(theme
+      ? { theme }
+      : { themes: { light, dark }, defaultColor: false, cssVariablePrefix: '--c-' }),
+  })
+  return html.slice(html.indexOf(CODE_OPEN) + CODE_OPEN.length, -CODE_CLOSE.length)
+}
+
+const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
+
+export function escapeHTML(text: string): string {
+  return text.replaceAll(/[&<>"]/g, (char) => ESCAPES[char])
+}
 
 function toCSS(rule: LezerThemeRule): string {
   let css = ''
@@ -28,35 +59,6 @@ function getHighlighter(rules: readonly LezerThemeRule[]): Highlighter {
     highlighters.set(rules, highlighter)
   }
   return highlighter
-}
-
-const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
-
-export function escapeHTML(text: string): string {
-  return text.replaceAll(/[&<>"]/g, (char) => ESCAPES[char])
-}
-
-export function renderHighlight(
-  text: string,
-  tree: Tree,
-  rules: readonly LezerThemeRule[],
-  start = 0,
-  end = text.length,
-): string {
-  let html = ''
-  let position = start
-  highlightTree(
-    tree,
-    getHighlighter(rules),
-    (from, to, css) => {
-      html += escapeHTML(text.slice(position, from))
-      html += `<span style="${css}">${escapeHTML(text.slice(from, to))}</span>`
-      position = to
-    },
-    start,
-    end,
-  )
-  return html + escapeHTML(text.slice(position, end))
 }
 
 export interface TagStyle {

@@ -253,14 +253,20 @@ catalogs:
       specifier: ^0.7.1
       version: 0.7.1
     '@ocavue/utils':
-      specifier: ^1.13.0
-      version: 1.13.0
+      specifier: ^1.14.0
+      version: 1.14.0
+    '@shikijs/transformers':
+      specifier: ^4.6.1
+      version: 4.6.1
     '@stylexjs/stylex':
       specifier: ^0.19.2
       version: 0.19.2
     '@stylexjs/unplugin':
       specifier: ^0.19.2
       version: 0.19.2
+    '@types/hast':
+      specifier: ^3.0.4
+      version: 3.0.5
     '@types/node':
       specifier: ^24.0.0
       version: 24.19.5
@@ -273,6 +279,9 @@ catalogs:
     eslint:
       specifier: ^10.14.0
       version: 10.17.0
+    hast-util-to-html:
+      specifier: ^9.0.5
+      version: 9.0.7
     knip:
       specifier: ^6.56.0
       version: 6.56.0
@@ -285,6 +294,9 @@ catalogs:
     rolldown:
       specifier: ^1.4.0
       version: 1.5.0
+    shiki:
+      specifier: ^4.6.1
+      version: 4.6.1
     simple-icons:
       specifier: ^16.41.0
       version: 16.41.0
@@ -325,7 +337,7 @@ importers:
         version: 0.7.1
       '@ocavue/utils':
         specifier: 'catalog:'
-        version: 1.13.0
+        version: 1.14.0
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5
@@ -6752,6 +6764,31 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  packages/lezer-highlighter:
+    dependencies:
+      '@lezer/common':
+        specifier: 'catalog:'
+        version: 1.5.7
+      '@lezer/highlight':
+        specifier: 'catalog:'
+        version: 1.2.5
+      '@ocavue/utils':
+        specifier: 'catalog:'
+        version: 1.14.0
+      '@types/hast':
+        specifier: 'catalog:'
+        version: 3.0.5
+      hast-util-to-html:
+        specifier: 'catalog:'
+        version: 9.0.7
+    devDependencies:
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.10(typescript@6.0.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   packages/lezer-themes:
     devDependencies:
       '@lezer/highlight':
@@ -6779,7 +6816,48 @@ importers:
         specifier: 'catalog:'
         version: 1.4.14
 
-  packages/superlight: {}
+  packages/superlight:
+    dependencies:
+      '@lezer/common':
+        specifier: 'catalog:'
+        version: 1.5.7
+      '@lezer/markdown':
+        specifier: 'catalog:'
+        version: 1.8.3
+      '@types/hast':
+        specifier: 'catalog:'
+        version: 3.0.5
+      lezer-grammars:
+        specifier: workspace:^
+        version: link:../lezer-grammars
+      lezer-highlighter:
+        specifier: workspace:^
+        version: link:../lezer-highlighter
+      lezer-themes:
+        specifier: workspace:^
+        version: link:../lezer-themes
+    devDependencies:
+      '@shikijs/transformers':
+        specifier: 'catalog:'
+        version: 4.6.1
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.5
+      hast-util-to-html:
+        specifier: 'catalog:'
+        version: 9.0.7
+      shiki:
+        specifier: 'catalog:'
+        version: 4.6.1
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.10(typescript@6.0.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@24.19.5)(vite@8.4.3(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/test-utils:
     dependencies:
@@ -6828,6 +6906,9 @@ importers:
       simple-icons:
         specifier: 'catalog:'
         version: 16.41.0
+      superlight:
+        specifier: workspace:*
+        version: link:../packages/superlight
 
 packages:
 
@@ -7841,8 +7922,8 @@ packages:
   '@ocavue/tsconfig@0.7.1':
     resolution: {integrity: sha512-jw1LPUqi/f043s61WOYEWWA6P1ZSSYXR3KJXcNxBXXrxiUXhEAbuEBUmi6Qs8NduIVU3xCkbaYw5BU3UyL3G3A==}
 
-  '@ocavue/utils@1.13.0':
-    resolution: {integrity: sha512-ijFatGrF/34hL15xZG+YmgO3k22+bKZH5VBjfAUvH6OY512RN99/kITo48GEgjVl8glzq9bbA/PX4szj5uyYSg==}
+  '@ocavue/utils@1.14.0':
+    resolution: {integrity: sha512-jg6wBBkWJEQW4ZSUVg9x9wEfsriQ07WvZ+KVUAzz1naMiE7fGm66KInx+cno1iJm4Q8slSI57warXmPOkMKe1g==}
 
   '@oslojs/encoding@1.1.0':
     resolution: {integrity: sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ==}
@@ -8447,6 +8528,10 @@ packages:
 
   '@shikijs/themes@4.6.1':
     resolution: {integrity: sha512-o2HwYlLvvxmVug8UGrCTrMhgRhNSya393fgH5gZR2KKthhAUCmTHmUdME/qIGtSKlmWCtyoi8CCTjtpFEdTJJA==}
+    engines: {node: '>=20'}
+
+  '@shikijs/transformers@4.6.1':
+    resolution: {integrity: sha512-jV7tp1xu0LDI3AXDCU8UVV+6+e9HCY2hso2KxtLbDo66xePxiYa3SxIQ2UAw7DtkYW588bZ8P1by13fx/GBRZQ==}
     engines: {node: '>=20'}
 
   '@shikijs/types@4.6.1':
@@ -10659,7 +10744,7 @@ snapshots:
 
   '@aria-ui/core@0.2.1':
     dependencies:
-      '@ocavue/utils': 1.13.0
+      '@ocavue/utils': 1.14.0
       '@zag-js/dom-query': 1.49.2
       alien-signals: 3.2.1
       server-dom-shim: 1.1.0
@@ -11776,7 +11861,7 @@ snapshots:
 
   '@ocavue/tsconfig@0.7.1': {}
 
-  '@ocavue/utils@1.13.0': {}
+  '@ocavue/utils@1.14.0': {}
 
   '@oslojs/encoding@1.1.0': {}
 
@@ -12112,6 +12197,11 @@ snapshots:
 
   '@shikijs/themes@4.6.1':
     dependencies:
+      '@shikijs/types': 4.6.1
+
+  '@shikijs/transformers@4.6.1':
+    dependencies:
+      '@shikijs/core': 4.6.1
       '@shikijs/types': 4.6.1
 
   '@shikijs/types@4.6.1':
