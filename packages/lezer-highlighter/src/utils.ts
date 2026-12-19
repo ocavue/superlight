@@ -27,6 +27,8 @@ export const NONE_THEME: Theme = {
   rules: [],
 }
 
+
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/primitive/src/utils/general.ts#L30-L41
 const PLAIN_LANGS = new Set(['text', 'plaintext', 'txt', 'plain'])
 
 export function isSpecialLang(lang: string | undefined): boolean {

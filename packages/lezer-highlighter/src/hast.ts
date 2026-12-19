@@ -117,6 +117,7 @@ function createElement(
   return { type: 'element', tagName, properties, children }
 }
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/highlight/code-to-hast.ts#L28-L375
 export function codeToHast(
   highlighterContext: HighlighterContext,
   code: string,

@@ -1,5 +1,7 @@
 /**
  * The names that Shiki accepts for each language.
+ *
+ * Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/shiki/src/langs-bundle-full.ts#L4-L1475
  */
 export const aliases: Record<string, string[]> = {
   'actionscript-3': ['actionscript', 'as3'],

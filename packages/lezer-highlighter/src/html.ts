@@ -24,6 +24,8 @@ const ATTR_ESCAPES: Record<string, string> = {
 
 /**
  * Escapes the same characters as `hast-util-to-html`.
+ *
+ * Follows https://github.com/syntax-tree/hast-util-to-html/blob/9.0.7/lib/handle/text.js#L10
  */
 function escapeText(text: string): string {
   return text.replaceAll(/[&<]/g, (char) => TEXT_ESCAPES[char])
@@ -31,6 +33,8 @@ function escapeText(text: string): string {
 
 /**
  * Escapes the same characters as `hast-util-to-html`.
+ *
+ * Follows https://github.com/syntax-tree/hast-util-to-html/blob/9.0.7/lib/handle/element.js#L40-L43
  */
 function escapeAttr(value: string): string {
   return value.replaceAll(/[\0"&'`]/g, (char) => ATTR_ESCAPES[char])
@@ -44,6 +48,8 @@ interface Span {
 /**
  * Returns the HTML that `toHtml(codeToHast(code, options))` returns, for
  * options without transformers and without `meta`.
+ *
+ * Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/highlight/code-to-html.ts#L250-L310
  */
 function renderHtml(
   highlighterContext: HighlighterContext,

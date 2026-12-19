@@ -116,6 +116,7 @@ export async function getSingletonHighlighter(
   return highlighter
 }
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/utils/strings.ts#L5
 const CODE_FENCE = /(?:```|~~~)([\w-]+)/g
 
 async function loadFor(code: string, options: CodeToTokensOptions<L, T>): Promise<Highlighter> {
