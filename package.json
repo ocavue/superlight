@@ -7,7 +7,7 @@
   "scripts": {
     "gen": "turbo run gen --concurrency=1",
     "build": "turbo run build",
-    "build:website": "turbo run build --filter=superlight-website",
+    "build:website": "pnpm -F superlight-website run build",
     "test": "vitest run",
     "test:update": "vitest run --update",
     "lint": "pnpm run lint:eslint && pnpm run lint:oxfmt && pnpm run lint:knip",
