@@ -33,9 +33,6 @@ jobs:
       - name: Gen
         run: pnpm run gen
 
-      - name: Generate website types
-        run: pnpm -F superlight-website exec astro sync
-
       - name: Fix
         run: pnpm run fix
 
