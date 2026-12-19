@@ -15,6 +15,13 @@
   }
 }
 
+.line > span {
+  color: light-dark(var(--c-light), var(--c-dark));
+  font-style: var(--c-light-font-style);
+  font-weight: var(--c-light-font-weight);
+  text-decoration: var(--c-light-text-decoration);
+}
+
 :root {
   --reveal-in: 560ms;
   --reveal-out: 280ms;

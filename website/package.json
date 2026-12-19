@@ -22,7 +22,8 @@
     "cf": "catalog:",
     "lezer-themes": "workspace:*",
     "rolldown": "catalog:",
-    "simple-icons": "catalog:"
+    "simple-icons": "catalog:",
+    "superlight": "workspace:*"
   },
   "browserslist": "baseline widely available"
 }

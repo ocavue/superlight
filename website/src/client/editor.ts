@@ -9,8 +9,7 @@ import {
 } from '@aria-ui/core'
 
 import { countLines, getColumn, renderLineNumbers } from '../lib/editor.ts'
-import { renderHighlight, widenError } from '../lib/highlight.ts'
-import { siteRules } from '../lib/site-theme.ts'
+import { renderCode, widenError } from '../lib/highlight.ts'
 import { editor } from '../styles/editor.stylex.ts'
 
 import { query } from './query.ts'
@@ -126,7 +125,7 @@ function setupEditor(host: HostElement): void {
     }
     const theme = getStore()?.theme.get()
     input.readOnly = false
-    highlight.innerHTML = renderHighlight(result.text, result.tree, theme?.rules ?? siteRules)
+    highlight.innerHTML = renderCode(result.text, result.tree, { theme })
     SYNTAX_ERROR.clear()
     for (const error of result.errors) {
       const range = widenError(result.text, error)
