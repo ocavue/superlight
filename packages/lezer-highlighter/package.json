@@ -14,8 +14,7 @@
     ".": "./src/index.ts"
   },
   "files": [
-    "dist",
-    "NOTICE"
+    "dist"
   ],
   "scripts": {
     "build": "tsdown"
