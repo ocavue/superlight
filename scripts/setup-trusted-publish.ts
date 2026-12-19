@@ -76,12 +76,15 @@ async function isTrusted(name: string): Promise<boolean> {
 
 async function findUntrustedPackages(names: string[]): Promise<string[]> {
   const untrusted: string[] = []
-  const iterator = names.entries()
+  const iterator = names.values()
+  const total = names.length
+  let current = 0
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async () => {
-      for (const [i, name] of iterator) {
+      for (const name of iterator) {
         const trusted = await isTrusted(name)
-        console.log(`[${i + 1}/${names.length}] ${name}: ${trusted ? 'trusted' : 'untrusted'}`)
+        current += 1
+        console.log(`[${current}/${total}] ${name}: ${trusted ? 'trusted' : 'untrusted'}`)
         if (!trusted) {
           untrusted.push(name)
         }
