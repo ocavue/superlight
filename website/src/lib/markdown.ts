@@ -1,9 +1,16 @@
 import { satteri } from '@astrojs/markdown-satteri'
-import { createHighlighter, type Transformer } from 'superlight'
+import { createHighlighterCoreSync, type Transformer } from 'superlight/core'
+import bash from 'superlight/langs/bash'
+import css from 'superlight/langs/css'
+import diff from 'superlight/langs/diff'
+import html from 'superlight/langs/html'
+import typescript from 'superlight/langs/typescript'
+import vitesseDark from 'superlight/themes/vitesse-dark'
+import vitesseLight from 'superlight/themes/vitesse-light'
 
-const highlighter = await createHighlighter({
-  langs: ['bash', 'css', 'diff', 'html', 'typescript'],
-  themes: ['vitesse-light', 'vitesse-dark'],
+const highlighter = createHighlighterCoreSync({
+  langs: [bash, css, diff, html, typescript],
+  themes: [vitesseLight, vitesseDark],
 })
 
 const diffTransformer: Transformer = {
@@ -41,7 +48,7 @@ export const markdownProcessor: ReturnType<typeof satteri> = satteri({
           }
           const root = highlighter.codeToHast(context.textContent(code).trimEnd(), {
             lang: getLang(code.properties.className),
-            themes: { light: 'vitesse-light', dark: 'vitesse-dark' },
+            themes: { light: vitesseLight, dark: vitesseDark },
             defaultColor: false,
             cssVariablePrefix: '--c-',
             transformers: [diffTransformer],
