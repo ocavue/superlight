@@ -87,10 +87,11 @@ function mergeWhitespaceTokens(tokens: ThemedToken[][]): ThemedToken[][] {
  * Returns the attributes of the root `<pre>` element.
  */
 export function getRootProperties(
+  highlighterContext: HighlighterContext,
   result: Omit<TokensResult, 'tokens'>,
   options: CodeToHastOptions,
 ): Record<string, string> {
-  const { meta = {}, rootClass = 'lz' } = options
+  const { meta = {}, rootClass = highlighterContext.rootClass } = options
   const rootStyle = result.rootStyle
   const marker = 'themes' in options ? ` ${rootClass}-themes` : ''
   const properties: Record<string, string> = {
@@ -137,7 +138,7 @@ export function codeToHast(
   const structure = options.structure ?? 'classic'
   const root: Root = { type: 'root', children: [] }
   const lines: Element[] = []
-  let pre = createElement('pre', getRootProperties(result, options))
+  let pre = createElement('pre', getRootProperties(highlighterContext, result, options))
   let codeElement = createElement('code', {})
   const context: TransformerContext = {
     ...sourceContext,

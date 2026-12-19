@@ -85,6 +85,8 @@ export function createHighlighterCoreSync(
   }
 
   const highlighterContext: HighlighterContext = {
+    rootClass: options.rootClass ?? 'lz',
+    cssVariablePrefix: options.cssVariablePrefix ?? '--lz-',
     getTheme,
     getLoadedThemes: () => [...themes.keys()],
     parse: (code, lang) => getParser(getLanguage(lang).name)!.parse(code),
@@ -135,10 +137,8 @@ export function createHighlighterCoreSync(
 export async function createHighlighterCore(
   options: HighlighterCoreOptions = {},
 ): Promise<HighlighterCore> {
-  const highlighter = createHighlighterCoreSync({ langAlias: options.langAlias })
-  await Promise.all([
-    highlighter.loadLanguage(...(options.langs ?? [])),
-    highlighter.loadTheme(...(options.themes ?? [])),
-  ])
+  const { langs = [], themes = [], ...rest } = options
+  const highlighter = createHighlighterCoreSync(rest)
+  await Promise.all([highlighter.loadLanguage(...langs), highlighter.loadTheme(...themes)])
   return highlighter
 }

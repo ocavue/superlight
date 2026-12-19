@@ -103,13 +103,15 @@ For most projects, change the import:
 The HTML has the same structure. The root class is `lz`, not `shiki`, and the CSS variables start with `--lz-`, not `--shiki-`. Change these names in your CSS, or keep the names of Shiki:
 
 ```ts
-const html = await codeToHtml(code, {
-  lang: 'ts',
-  themes: { light: 'github-light', dark: 'github-dark' },
+const highlighter = await createHighlighter({
+  langs: ['ts'],
+  themes: ['github-light', 'github-dark'],
   rootClass: 'shiki',
   cssVariablePrefix: '--shiki-',
 })
 ```
+
+`codeToHtml` and `codeToHast` also take these two options for one call.
 
 The colors of some tokens are different, because Lezer grammars and TextMate grammars split code in different ways.
 

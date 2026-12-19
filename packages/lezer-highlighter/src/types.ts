@@ -412,7 +412,22 @@ export interface Transformer {
   ): string | void
 }
 
-export interface HighlighterCoreOptions {
+export interface HighlighterDefaults {
+  /**
+   * The default of the `rootClass` option of every call.
+   *
+   * @default 'lz'
+   */
+  rootClass?: string | undefined
+  /**
+   * The default of the `cssVariablePrefix` option of every call.
+   *
+   * @default '--lz-'
+   */
+  cssVariablePrefix?: string | undefined
+}
+
+export interface HighlighterCoreOptions extends HighlighterDefaults {
   /**
    * The languages to load.
    */
@@ -427,7 +442,7 @@ export interface HighlighterCoreOptions {
   langAlias?: Record<string, string> | undefined
 }
 
-export interface HighlighterCoreSyncOptions {
+export interface HighlighterCoreSyncOptions extends HighlighterDefaults {
   /**
    * The languages to load.
    */
@@ -442,7 +457,10 @@ export interface HighlighterCoreSyncOptions {
   langAlias?: Record<string, string> | undefined
 }
 
-export interface HighlighterOptions<L extends string = string, T extends string = string> {
+export interface HighlighterOptions<
+  L extends string = string,
+  T extends string = string,
+> extends HighlighterDefaults {
   /**
    * The languages to load: names of bundled languages, or language objects.
    */

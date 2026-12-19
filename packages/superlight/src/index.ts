@@ -75,8 +75,9 @@ function resolveTheme(theme: ThemeInput | string): ThemeInput[] {
  * Creates a highlighter that loads the bundled languages and themes by name.
  */
 export async function createHighlighter(options: HighlighterOptions<L, T>): Promise<Highlighter> {
-  const { langAlias = {} } = options
-  const core = await createHighlighterCore({ langAlias })
+  const { langs, themes, ...rest } = options
+  const langAlias = rest.langAlias ?? {}
+  const core = await createHighlighterCore(rest)
   const highlighter: Highlighter = {
     ...core,
     loadLanguage: async (...langs) => {
@@ -91,8 +92,8 @@ export async function createHighlighter(options: HighlighterOptions<L, T>): Prom
     },
   }
   await Promise.all([
-    highlighter.loadLanguage(...(options.langs as L[])),
-    highlighter.loadTheme(...(options.themes as T[])),
+    highlighter.loadLanguage(...(langs as L[])),
+    highlighter.loadTheme(...(themes as T[])),
   ])
   return highlighter
 }

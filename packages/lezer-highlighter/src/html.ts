@@ -64,7 +64,9 @@ function renderHtml(
   let html = ''
   if (!isInline) {
     html += '<pre'
-    for (const [name, value] of Object.entries(getRootProperties(root, options))) {
+    for (const [name, value] of Object.entries(
+      getRootProperties(highlighterContext, root, options),
+    )) {
       html += ` ${name}="${escapeAttr(value)}"`
     }
     html += '><code>'

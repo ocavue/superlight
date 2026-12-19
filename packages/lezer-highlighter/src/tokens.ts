@@ -20,6 +20,8 @@ export interface HighlighterContext {
   getTheme: (name: string | Theme) => Theme
   getLoadedThemes: () => string[]
   getStyleLookup: (themes: Theme[]) => StyleLookup
+  rootClass: string
+  cssVariablePrefix: string
 }
 
 type TokenProps = Omit<ThemedToken, 'content' | 'offset'>
@@ -148,7 +150,8 @@ function resolveThemes(
     }
   }
 
-  const { defaultColor = 'light', cssVariablePrefix: prefix = '--lz-' } = options
+  const { defaultColor = 'light' } = options
+  const prefix = options.cssVariablePrefix ?? highlighterContext.cssVariablePrefix
   const entries = Object.entries(options.themes)
     .flatMap(([color, theme]): [string, Theme][] => {
       return theme ? [[color, highlighterContext.getTheme(theme)]] : []

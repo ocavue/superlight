@@ -286,6 +286,22 @@ describe('languages', () => {
 })
 
 describe('themes', () => {
+  it('uses the names of the highlighter options', async () => {
+    const highlighter = await createHighlighter({
+      langs: ['js'],
+      themes: ['github-light', 'github-dark'],
+      rootClass: 'shiki',
+      cssVariablePrefix: '--shiki-',
+    })
+    const options = { lang: 'js', themes: { light: 'github-light', dark: 'github-dark' } }
+    expect(highlighter.codeToHtml('let', options)).toBe(
+      '<pre class="shiki shiki-themes github-light github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#d73a49;--shiki-dark:#f97583">let</span></span></code></pre>',
+    )
+    expect(highlighter.codeToHtml('let', { ...options, rootClass: 'a' })).toContain(
+      '<pre class="a a-themes ',
+    )
+  })
+
   it('throws for a theme that is not loaded', () => {
     const highlighter = createTestHighlighter()
     expect(() => highlighter.codeToHtml('', { lang: 'text', theme: 'nord' })).toThrow(
