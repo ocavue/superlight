@@ -9,6 +9,7 @@ export class HighlighterError extends Error {
   }
 }
 
+// The values of https://github.com/shikijs/vscode-textmate/blob/v10.1.0/src/theme.ts#L326-L333
 export const FontStyle = {
   None: 0,
   Italic: 1,
