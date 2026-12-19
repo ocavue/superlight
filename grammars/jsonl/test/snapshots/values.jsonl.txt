@@ -1,0 +1,35 @@
+1 │ ["name", "score"]
+  │ │└────┤│ └─────┤└─ "]" · punctuation
+  │ │     ││       └── String · string
+  │ │     │└────────── "," · punctuation
+  │ │     └─────────── String · string
+  │ └───────────────── "[" · punctuation
+  │                    in JsonText › Array
+2 │ ["Ada", 9.5]
+  │ │└───┤│ └─┤└─ "]" · punctuation
+  │ │    ││   └── Number · number
+  │ │    │└────── "," · punctuation
+  │ │    └─────── String · string
+  │ └──────────── "[" · punctuation
+  │               in JsonText › Array
+3 │ "text"
+  │ └────┴─ String · string
+  │         in JsonText
+4 │ 42
+  │ └┴─ Number · number
+  │     in JsonText
+5 │ true
+  │ └──┴─ True · bool
+  │       in JsonText
+6 │ null
+  │ └──┴─ Null · keyword
+  │       in JsonText
+7 │
+8 │ []
+  │ │└─ "]" · punctuation
+  │ └── "[" · punctuation
+  │     in JsonText › Array
+9 │ {}
+  │ │└─ "}" · punctuation
+  │ └── "{" · punctuation
+  │     in JsonText › Object

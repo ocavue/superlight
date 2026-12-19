@@ -1,0 +1,492 @@
+ 1 │ {"time": "2026-03-02T08:00:00Z", "level": "info", "msg": "server started", "port": 8080}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └──────────────┤│ └────┤│ └──┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                ││      ││    └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││      │└─────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││      └──────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                │└─────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                └──────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└───────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└──────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └───────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+ 2 │ {"time": "2026-03-02T08:00:01Z", "level": "info", "msg": "connected to database", "pool": {"min": 2, "max": 10}}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └─────────────────────┤│ └────┤│ │└───┤│ ││ └───┤│ └┤│└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ │    ││ ││     ││  │└── "}" · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ │    ││ ││     ││  └─── Number · number               in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ │    ││ ││     │└────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ │    ││ ││     └─────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ │    ││ │└───────────── "," · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ │    ││ └────────────── Number · number               in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ │    │└──────────────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ │    └───────────────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││                       ││      ││ └────────────────────── "{" · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││      ││     ││                       ││      │└──────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                       ││      └───────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                       │└──────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                       └───────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└───────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└──────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └───────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+ 3 │ {"time": "2026-03-02T08:00:07Z", "level": "info", "msg": "request", "method": "GET", "path": "/", "status": 200, "ms": 12.4}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └───────┤│ └──────┤│ └───┤│ └────┤│ └─┤│ └──────┤│ └─┤│ └──┤│ └──┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   ││        ││   ││    ││    └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   ││        ││   ││    │└─────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   ││        ││   ││    └──────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   ││        ││   │└───────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   ││        ││   └────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   ││        │└────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   ││        └─────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   │└──────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││   └───────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      │└───────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      └────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     │└───────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     └────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        │└──────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        └───────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         │└────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         └─────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└───────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└──────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └───────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+ 4 │ {"time": "2026-03-02T08:00:09Z", "level": "info", "msg": "request", "method": "GET", "path": "/favicon.ico", "status": 304, "ms": 0.8}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └───────┤│ └──────┤│ └───┤│ └────┤│ └────────────┤│ └──────┤│ └─┤│ └──┤│ └─┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              ││        ││   ││    ││   └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              ││        ││   ││    │└────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              ││        ││   ││    └─────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              ││        ││   │└──────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              ││        ││   └───────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              ││        │└───────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              ││        └────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              │└─────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││              └──────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      │└─────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      └──────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     │└─────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     └──────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        │└────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        └─────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         │└──────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         └───────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└─────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └──────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └─────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └─────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└─────────────────────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └──────────────────────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+ 5 │ {"time": "2026-03-02T08:00:15Z", "level": "info", "msg": "request", "method": "POST", "path": "/login", "status": 302, "ms": 87.1}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └───────┤│ └──────┤│ └────┤│ └────┤│ └──────┤│ └──────┤│ └─┤│ └──┤│ └──┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        ││        ││   ││    ││    └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        ││        ││   ││    │└─────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        ││        ││   ││    └──────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        ││        ││   │└───────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        ││        ││   └────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        ││        │└────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        ││        └─────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        │└──────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      ││        └───────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      │└────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      ││      └─────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││      │└────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││      └─────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        │└────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        └─────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         │└──────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         └───────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└─────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └──────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └─────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └─────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└─────────────────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └──────────────────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+ 6 │ {"time": "2026-03-02T08:00:15Z", "level": "debug", "msg": "session created", "user": {"id": 42, "roles": ["admin", "editor"]}}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └─────┤│ └───┤│ └───────────────┤│ └────┤│ │└──┤│ └┤│ └─────┤│ │└─────┤│ └──────┤││└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  ││       ││ │      ││        ││└── "}" · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  ││       ││ │      ││        │└─── "]" · punctuation             in JsonText › Object › Property › Object › Property › Array
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  ││       ││ │      ││        └──── String · string               in JsonText › Object › Property › Object › Property › Array
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  ││       ││ │      │└───────────── "," · punctuation             in JsonText › Object › Property › Object › Property › Array
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  ││       ││ │      └────────────── String · string               in JsonText › Object › Property › Object › Property › Array
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  ││       ││ └───────────────────── "[" · punctuation             in JsonText › Object › Property › Object › Property › Array
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  ││       │└─────────────────────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  ││       └──────────────────────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  │└──────────────────────────────── "," · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   ││  └───────────────────────────────── Number · number               in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   │└──────────────────────────────────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ │   └───────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││       ││     ││                 ││      ││ └───────────────────────────────────────── "{" · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││       ││     ││                 ││      │└─────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                 ││      └──────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                 │└─────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││                 └──────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     │└────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     └─────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       │└───────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       └────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └─────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└─────────────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └──────────────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+ 7 │ {"time": "2026-03-02T08:00:21Z", "level": "warn", "msg": "slow query", "table": "orders", "ms": 1250, "cached": false}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └──────────┤│ └─────┤│ └──────┤│ └──┤│ └──┤│ └──────┤│ └───┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││            ││       ││        ││    ││    ││        ││     └── False · bool                  in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││       ││        ││    ││    ││        │└──────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││       ││        ││    ││    ││        └───────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││       ││        ││    ││    │└────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││            ││       ││        ││    ││    └─────────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││       ││        ││    │└──────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││       ││        ││    └───────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││       ││        │└────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││            ││       ││        └─────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││       │└──────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││       └───────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            │└───────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││            └────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└─────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └──────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └─────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └─────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└─────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └──────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└─────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └──────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+ 8 │ {"time": "2026-03-02T08:00:30Z", "level": "info", "msg": "request", "method": "GET", "path": "/orders?page=2", "status": 200, "ms": 64}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └───────┤│ └──────┤│ └───┤│ └────┤│ └──────────────┤│ └──────┤│ └─┤│ └──┤│ └┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                ││        ││   ││    ││  └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                ││        ││   ││    │└───── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                ││        ││   ││    └────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                ││        ││   │└─────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                ││        ││   └──────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                ││        │└──────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                ││        └───────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                │└────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      ││                └─────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      │└──────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     ││      └───────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        ││     │└──────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         ││        ││     └───────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        │└─────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         ││        └──────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││         │└───────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││         └────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└──────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └───────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└─────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └──────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└─────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └──────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└──────────────────────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └───────────────────────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+ 9 │ {"time": "2026-03-02T08:00:42Z", "level": "error", "msg": "payment failed", "order": 1093, "reason": "card declined", "retry": true}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └─────┤│ └───┤│ └──────────────┤│ └─────┤│ └──┤│ └──────┤│ └─────────────┤│ └─────┤│ └──┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││                ││       ││    ││        ││               ││       ││    └── True · bool                   in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                ││       ││    ││        ││               ││       │└─────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                ││       ││    ││        ││               ││       └──────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                ││       ││    ││        ││               │└──────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││                ││       ││    ││        ││               └───────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                ││       ││    ││        │└───────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                ││       ││    ││        └────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                ││       ││    │└─────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││                ││       ││    └──────────────────────────────────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                ││       │└───────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                ││       └────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││                │└────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││                └─────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     │└──────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     └───────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       │└─────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       └──────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+10 │ {"time": "2026-03-02T08:00:43Z", "level": "info", "msg": "retry scheduled", "order": 1093, "delay": 3e4}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └───────────────┤│ └─────┤│ └──┤│ └─────┤│ └─┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                 ││       ││    ││       ││   └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 ││       ││    ││       │└────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 ││       ││    ││       └─────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 ││       ││    │└─────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                 ││       ││    └──────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 ││       │└───────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 ││       └────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 │└────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                 └─────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└───────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└──────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └───────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+11 │ {"time": "2026-03-02T08:01:13Z", "level": "info", "msg": "payment accepted", "order": 1093, "reason": null}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └────────────────┤│ └─────┤│ └──┤│ └──────┤│ └──┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                  ││       ││    ││        ││    └── Null · keyword                in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                  ││       ││    ││        │└─────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                  ││       ││    ││        └──────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                  ││       ││    │└───────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                  ││       ││    └────────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                  ││       │└─────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                  ││       └──────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                  │└──────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                  └───────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└──────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └───────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└─────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └──────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└─────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └──────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└──────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └───────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└──────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └───────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └─────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+12 │ {"time": "2026-03-02T08:01:20Z", "level": "info", "msg": "email sent", "to": ["ada@example.com"], "template": "receipt"}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └──────────┤│ └──┤│ │└───────────────┤││ └────────┤│ └───────┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││            ││    ││ │                │││          ││         └── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││    ││ │                │││          │└──────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││    ││ │                │││          └───────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││    ││ │                ││└──────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││            ││    ││ │                │└───────────────────────── "]" · punctuation             in JsonText › Object › Property › Array
+   │ │     ││                      ││       ││      ││     ││            ││    ││ │                └────────────────────────── String · string               in JsonText › Object › Property › Array
+   │ │     ││                      ││       ││      ││     ││            ││    ││ └─────────────────────────────────────────── "[" · punctuation             in JsonText › Object › Property › Array
+   │ │     ││                      ││       ││      ││     ││            ││    │└───────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            ││    └────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││            │└─────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││            └──────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└───────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└──────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └───────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+13 │ {"time": "2026-03-02T08:02:00Z", "level": "debug", "msg": "cache", "hits": 981, "misses": 19, "ratio": 0.981}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └─────┤│ └───┤│ └─────┤│ └────┤│ └─┤│ └──────┤│ └┤│ └─────┤│ └───┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││       ││      ││   ││        ││  ││       ││     └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       ││      ││   ││        ││  ││       │└──────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       ││      ││   ││        ││  ││       └───────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       ││      ││   ││        ││  │└───────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││       ││      ││   ││        ││  └────────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       ││      ││   ││        │└───────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       ││      ││   ││        └────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       ││      ││   │└─────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││       ││      ││   └──────────────────────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       ││      │└──────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       ││      └───────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     ││       │└──────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       ││     ││       └───────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     │└───────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││       ││     └────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││       │└──────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││       └───────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└───────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └─────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └─────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └───────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+14 │ {"time": "2026-03-02T08:02:31Z", "level": "warn", "msg": "unknown header", "name": "X-Debug", "value": "\"on\""}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └──────────────┤│ └────┤│ └───────┤│ └─────┤│ └──────┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                ││      ││         ││       ││        └── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││      ││         ││       │└─────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││      ││         ││       └──────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││      ││         │└──────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                ││      ││         └───────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││      │└─────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││      └──────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                │└─────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                └──────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└───────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└──────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └───────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+15 │ {"time": "2026-03-02T08:03:00Z", "level": "info", "msg": "job finished", "job": "cleanup", "removed": 0, "errors": []}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └────────────┤│ └───┤│ └───────┤│ └───────┤│ ││ └──────┤│ ││└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││              ││     ││         ││         ││ ││        ││ │└── "]" · punctuation             in JsonText › Object › Property › Array
+   │ │     ││                      ││       ││      ││     ││              ││     ││         ││         ││ ││        ││ └─── "[" · punctuation             in JsonText › Object › Property › Array
+   │ │     ││                      ││       ││      ││     ││              ││     ││         ││         ││ ││        │└───── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││              ││     ││         ││         ││ ││        └────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││              ││     ││         ││         ││ │└─────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││              ││     ││         ││         ││ └──────────────── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││              ││     ││         ││         │└────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││              ││     ││         ││         └─────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││              ││     ││         │└───────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││              ││     ││         └────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││              ││     │└──────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││              ││     └───────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││              │└─────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││              └──────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└─────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └──────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └─────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └─────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└─────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └──────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└─────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └──────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+16 │ {"time": "2026-03-02T08:03:12Z", "level": "info", "msg": "deploy", "version": "2.4.1", "meta": {"commit": "a1b2c3d", "tags": {}}}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └──────┤│ └───────┤│ └─────┤│ └────┤│ │└──────┤│ └───────┤│ └────┤│ │││└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       ││         ││      ││ ││└── "}" · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       ││         ││      ││ │└─── "}" · punctuation             in JsonText › Object › Property › Object › Property › Object
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       ││         ││      ││ └──── "{" · punctuation             in JsonText › Object › Property › Object › Property › Object
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       ││         ││      │└────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       ││         ││      └─────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       ││         │└────────────── "," · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       ││         └─────────────── String · string               in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       │└───────────────────────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ │       └────────────────────────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      ││ └────────────────────────────────── "{" · punctuation             in JsonText › Object › Property › Object
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      │└──────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         ││       ││      └───────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         ││       │└──────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││        ││         ││       └───────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         │└───────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││        ││         └────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││        │└──────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││        └───────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └─────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└───────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└───────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└────────────────────────────────────────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └─────────────────────────────────────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+17 │ {"time": "2026-03-02T08:03:40Z", "level": "info", "msg": "signal received", "signal": "SIGTERM"}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └───────────────┤│ └──────┤│ └───────┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                 ││        ││         └── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 ││        │└──────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 ││        └───────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                 │└────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                 └─────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└───────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└──────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └───────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+18 │ {"time": "2026-03-02T08:03:41Z", "level": "info", "msg": "closing connections", "open": 3}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └───────────────────┤│ └────┤│ │└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                     ││      ││ └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                     ││      │└──── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                     ││      └───── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                     │└──────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                     └───────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└─────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └──────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └─────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └─────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└─────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └──────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└─────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └──────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └────────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+19 │ {"time": "2026-03-02T08:03:42Z", "level": "info", "msg": "temperature", "celsius": -4.5}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └───────────┤│ └───────┤│ └──┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││             ││         ││    └── Number · number               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││             ││         │└─────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││             ││         └──────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││             │└────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││             └─────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└───────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└──────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └───────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└──────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └───────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└───────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└───────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └──────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object
+20 │ {"time": "2026-03-02T08:03:43Z", "level": "info", "msg": "server stopped", "clean": true}
+   │ │└────┤│ └────────────────────┤│ └─────┤│ └────┤│ └───┤│ └──────────────┤│ └─────┤│ └──┤└─ "}" · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                ││       ││    └── True · bool                   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││       │└─────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                ││       └──────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     ││                │└──────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      ││     ││                └───────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     │└────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       ││      ││     └─────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      ││       ││      │└───────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      ││       ││      └────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     ││                      ││       │└───────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     ││                      ││       └────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ │     ││                      │└────────────────────────────────────────────────────────── "," · punctuation             in JsonText › Object
+   │ │     ││                      └─────────────────────────────────────────────────────────── String · string               in JsonText › Object › Property
+   │ │     │└────────────────────────────────────────────────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │ │     └─────────────────────────────────────────────────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+   │ └───────────────────────────────────────────────────────────────────────────────────────── "{" · punctuation             in JsonText › Object

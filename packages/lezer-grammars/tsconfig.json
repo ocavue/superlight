@@ -302,6 +302,9 @@
       "path": "../../grammars/jsonc/tsconfig.json"
     },
     {
+      "path": "../../grammars/jsonl/tsconfig.json"
+    },
+    {
       "path": "../../grammars/jsonnet/tsconfig.json"
     },
     {
