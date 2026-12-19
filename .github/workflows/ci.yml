@@ -22,6 +22,9 @@ jobs:
 
       - uses: ./.github/actions/setup
 
+      - name: Generate website types
+        run: pnpm -F superlight-website exec astro sync
+
       - name: Typecheck
         run: pnpm run typecheck
 
