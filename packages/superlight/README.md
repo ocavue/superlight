@@ -37,14 +37,14 @@ const html = highlighter.codeToHtml('const a = 1', {
 })
 ```
 
-With `themes`, every token gets the color of the `light` theme and a `--shiki-dark` CSS variable. Add this CSS to follow the color scheme of the system:
+With `themes`, every token gets the color of the `light` theme and a `--lz-dark` CSS variable. Add this CSS to follow the color scheme of the system:
 
 ```css
 @media (prefers-color-scheme: dark) {
-  .shiki,
-  .shiki span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
+  .lz,
+  .lz span {
+    color: var(--lz-dark) !important;
+    background-color: var(--lz-dark-bg) !important;
   }
 }
 ```
@@ -100,7 +100,18 @@ For most projects, change the import:
 +import { codeToHtml, createHighlighter } from 'superlight'
 ```
 
-The HTML has the same structure and the same `shiki` class and `--shiki-` CSS variables, so the CSS of your project works as it is. The colors of some tokens are different, because Lezer grammars and TextMate grammars split code in different ways.
+The HTML has the same structure. The root class is `lz`, not `shiki`, and the CSS variables start with `--lz-`, not `--shiki-`. Change these names in your CSS, or keep the names of Shiki:
+
+```ts
+const html = await codeToHtml(code, {
+  lang: 'ts',
+  themes: { light: 'github-light', dark: 'github-dark' },
+  rootClass: 'shiki',
+  cssVariablePrefix: '--shiki-',
+})
+```
+
+The colors of some tokens are different, because Lezer grammars and TextMate grammars split code in different ways.
 
 These names are different:
 

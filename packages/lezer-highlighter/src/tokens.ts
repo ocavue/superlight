@@ -148,7 +148,7 @@ function resolveThemes(
     }
   }
 
-  const { defaultColor = 'light', cssVariablePrefix: prefix = '--shiki-' } = options
+  const { defaultColor = 'light', cssVariablePrefix: prefix = '--lz-' } = options
   const entries = Object.entries(options.themes)
     .flatMap(([color, theme]): [string, Theme][] => {
       return theme ? [[color, highlighterContext.getTheme(theme)]] : []
@@ -181,7 +181,7 @@ function resolveThemes(
     root: {
       fg,
       bg,
-      themeName: `shiki-themes ${themes.map((theme) => theme.name).join(' ')}`,
+      themeName: themes.map((theme) => theme.name).join(' '),
       rootStyle: defaultColor ? undefined : `${fg};${bg}`,
     },
     getProps: (styles) => ({ htmlStyle: mergeStyles(styles, colors, prefix, defaultColor) }),

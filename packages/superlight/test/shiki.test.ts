@@ -29,6 +29,8 @@ const OPTIONS: Record<string, Options> = {
   meta: { theme: 'github-dark', meta: { 'data-title': 'a "b"', _hidden: 1 } },
 }
 
+const SHIKI_NAMES = { rootClass: 'shiki', cssVariablePrefix: '--shiki-' }
+
 function listLines(root: { children: unknown[] }): { class: unknown; text: string }[] {
   const pre = root.children[0] as Element
   const code = pre.children[0] as Element
@@ -46,7 +48,7 @@ function getText(element: Element): string {
 describe('output of plain text', () => {
   it.each(Object.entries(OPTIONS))('matches Shiki with %s', async (_name, options) => {
     const expected = await shiki.codeToHtml(TEXT, { ...options, lang: 'text' })
-    const html = await superlight.codeToHtml(TEXT, { ...options, lang: 'text' })
+    const html = await superlight.codeToHtml(TEXT, { ...SHIKI_NAMES, ...options, lang: 'text' })
     expect(html).toBe(expected)
   })
 })
@@ -57,7 +59,7 @@ describe('output of highlighted code', () => {
 
   it.each(Object.entries(OPTIONS))('has the root of Shiki with %s', async (_name, options) => {
     const expected = await shiki.codeToHast(code, { ...options, lang: 'js' })
-    const root = await superlight.codeToHast(code, { ...options, lang: 'js' })
+    const root = await superlight.codeToHast(code, { ...SHIKI_NAMES, ...options, lang: 'js' })
     expect(root.children.length > 1).toBe(expected.children.length > 1)
     if (options.structure !== 'inline') {
       expect((root.children[0] as Element).properties).toEqual(
@@ -79,7 +81,7 @@ describe('output of highlighted code', () => {
       transformers,
     } as const
     const expected = await shiki.codeToHast(code, options)
-    const root = await superlight.codeToHast(code, options)
+    const root = await superlight.codeToHast(code, { ...SHIKI_NAMES, ...options })
     expect((root.children[0] as Element).properties.class).toEqual(
       (expected.children[0] as Element).properties.class,
     )

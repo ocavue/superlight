@@ -90,9 +90,12 @@ export function getRootProperties(
   result: Omit<TokensResult, 'tokens'>,
   options: CodeToHastOptions,
 ): Record<string, string> {
-  const { meta = {} } = options
+  const { meta = {}, rootClass = 'lz' } = options
   const rootStyle = result.rootStyle
-  const properties: Record<string, string> = { class: `shiki ${result.themeName ?? ''}` }
+  const marker = 'themes' in options ? ` ${rootClass}-themes` : ''
+  const properties: Record<string, string> = {
+    class: `${rootClass}${marker} ${result.themeName ?? ''}`,
+  }
   if (rootStyle !== false) {
     properties.style = rootStyle ?? `background-color:${result.bg};color:${result.fg}`
   }

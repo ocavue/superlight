@@ -174,7 +174,7 @@ export interface TokensResult {
    */
   bg?: string | undefined
   /**
-   * The theme name. With more than one theme, it is `shiki-themes` and then each theme name. It becomes a class of the root element.
+   * The theme name. With more than one theme, it holds each theme name. It becomes a class of the root element.
    */
   themeName?: string | undefined
   /**
@@ -223,7 +223,7 @@ export interface MultipleThemesOptions<T extends string = string> {
    */
   defaultColor?: StringLiteralUnion<'light' | 'dark' | 'light-dark()'> | false | undefined
   /**
-   * @default '--shiki-'
+   * @default '--lz-'
    */
   cssVariablePrefix?: string | undefined
 }
@@ -252,6 +252,13 @@ export interface RenderOptions {
    * that start with `_`.
    */
   meta?: Record<string, unknown> | undefined
+  /**
+   * The class of the root `<pre>` element. With more than one theme, the root
+   * also gets the class `<rootClass>-themes`.
+   *
+   * @default 'lz'
+   */
+  rootClass?: string | undefined
   /**
    * `inline` renders the tokens without `<pre>` and `<code>`, with `<br>`
    * between lines.

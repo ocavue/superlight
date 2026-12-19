@@ -145,7 +145,7 @@ describe('codeToHtml', () => {
     const highlighter = createHighlighterCoreSync({ langs: [javascript] })
     const html = highlighter.codeToHtml('let', { lang: 'javascript', theme: githubLight })
     expect(html).toBe(
-      '<pre class="shiki github-light" style="background-color:#ffffff;color:#24292e" tabindex="0"><code><span class="line"><span style="color:#d73a49">let</span></span></code></pre>',
+      '<pre class="lz github-light" style="background-color:#ffffff;color:#24292e" tabindex="0"><code><span class="line"><span style="color:#d73a49">let</span></span></code></pre>',
     )
   })
 
@@ -184,7 +184,7 @@ describe('codeToHtml', () => {
     })
     expect(calls).toEqual(['tokens 2 a\nb', 'span 1:0', 'span 2:0', 'root 1'])
     expect(html).toBe(
-      '<div><pre class="shiki github-dark"><code id="code"><span class="line line-1"><span style="color:#e1e4e8" data-col="0">a</span></span>\n<span class="line line-2"><span style="color:#e1e4e8" data-col="0">b</span></span></code></pre></div>',
+      '<div><pre class="lz github-dark"><code id="code"><span class="line line-1"><span style="color:#e1e4e8" data-col="0">a</span></span>\n<span class="line line-2"><span style="color:#e1e4e8" data-col="0">b</span></span></code></pre></div>',
     )
   })
 
