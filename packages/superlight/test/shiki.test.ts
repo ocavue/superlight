@@ -109,7 +109,6 @@ describe('bundled languages', () => {
     'glimmer-ts',
     'gjs',
     'gts',
-    'jsonl',
     'mips',
     'mipsasm',
     'nextflow-groovy',

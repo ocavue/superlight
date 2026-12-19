@@ -157,6 +157,7 @@ To get every language from one package, install `lezer-grammars` and import from
 - [`@lezer-grammars/json5`](https://github.com/ocavue/superlight/tree/master/grammars/json5)
 - [`@lezer-grammars/json`](https://github.com/ocavue/superlight/tree/master/grammars/json)
 - [`@lezer-grammars/jsonc`](https://github.com/ocavue/superlight/tree/master/grammars/jsonc)
+- [`@lezer-grammars/jsonl`](https://github.com/ocavue/superlight/tree/master/grammars/jsonl)
 - [`@lezer-grammars/jsonnet`](https://github.com/ocavue/superlight/tree/master/grammars/jsonnet)
 - [`@lezer-grammars/jssm`](https://github.com/ocavue/superlight/tree/master/grammars/jssm)
 - [`@lezer-grammars/jsx`](https://github.com/ocavue/superlight/tree/master/grammars/jsx)

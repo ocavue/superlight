@@ -1,0 +1,8 @@
+{"missingColon" 1}
+{"after": 1}
+{"missingValue": }
+{"after": 2}
+{"unclosedString": "text}
+{"after": 3}
+{"unclosedArray": [1, 2}
+{"after": 4}
