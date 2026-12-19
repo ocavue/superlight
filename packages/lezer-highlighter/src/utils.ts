@@ -27,7 +27,6 @@ export const NONE_THEME: Theme = {
   rules: [],
 }
 
-// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/primitive/src/utils/general.ts#L30-L41
 const PLAIN_LANGS = new Set(['text', 'plaintext', 'txt', 'plain'])
 
 export function isSpecialLang(lang: string | undefined): boolean {
@@ -39,7 +38,6 @@ export async function resolveInput<T>(input: MaybeGetter<T>): Promise<T> {
   return ((value as { default?: T }).default ?? value) as T
 }
 
-// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/primitive/src/utils/strings.ts#L17-L57
 /**
  * Returns the text and the start of each line. The text leaves out the line
  * break.
