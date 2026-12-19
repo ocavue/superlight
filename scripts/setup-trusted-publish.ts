@@ -15,7 +15,7 @@ async function runConcurrent<T>(
   callback: (item: T) => Promise<string | undefined>,
 ): Promise<void> {
   const iterator = items.values()
-  let total = items.length
+  const total = items.length
   let current = 0
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async () => {
