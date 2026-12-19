@@ -1,0 +1,40 @@
+{
+  "name": "lezer-highlighter",
+  "type": "module",
+  "version": "0.0.0",
+  "description": "A syntax highlighter for any Lezer parser and theme",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ocavue/superlight.git",
+    "directory": "packages/lezer-highlighter"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@lezer/common": "catalog:",
+    "@lezer/highlight": "catalog:",
+    "@ocavue/utils": "catalog:",
+    "@types/hast": "catalog:",
+    "hast-util-to-html": "catalog:"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js"
+    }
+  }
+}

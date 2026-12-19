@@ -31,17 +31,21 @@ catalog:
   '@lucide/astro': ^1.94.0
   '@ocavue/eslint-config': ^4.27.1
   '@ocavue/tsconfig': ^0.7.1
-  '@ocavue/utils': ^1.13.0
+  '@ocavue/utils': ^1.14.0
+  '@shikijs/transformers': ^4.6.1
   '@stylexjs/stylex': ^0.19.2
   '@stylexjs/unplugin': ^0.19.2
+  '@types/hast': ^3.0.4
   '@types/node': ^24.0.0
   astro: ^7.4.11
   cf: ^1.1.0
   eslint: ^10.14.0
+  hast-util-to-html: ^9.0.5
   knip: ^6.56.0
   monorepo-typescript-references: ^1.1.2
   oxfmt: ^0.83.0
   rolldown: ^1.4.0
+  shiki: ^4.6.1
   simple-icons: ^16.41.0
   tinyexec: ^1.5.1
   tsdown: ^0.23.10
@@ -56,3 +60,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@lezer/*'
+  - '@ocavue/utils@1.14.0'
