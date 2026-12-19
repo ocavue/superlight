@@ -27,7 +27,11 @@ const pathname = Astro.url.pathname
 <lg-site-menu {...stylex.props(layout.contents)}>
   <header {...stylex.props(styles.header)}>
     <div {...stylex.props(styles.inner)}>
-      <a href="/" {...stylex.props(styles.brand, focus.outer)}>
+      <a
+        href="/"
+        data-prerender={pathname === '/' ? undefined : ''}
+        {...stylex.props(styles.brand, focus.outer)}
+      >
         <Logo />
         <span {...stylex.props(styles.brandText)}>superlight</span>
       </a>
