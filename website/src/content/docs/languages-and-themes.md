@@ -93,7 +93,7 @@ import { parser } from '@lezer-grammars/javascript'
 
 await highlighter.loadLanguage({
   name: 'my-js',
-  aliases: ['mjs'], // MJS is already used for ESM JS so do not use it here FIXME 
+  aliases: ['my-javascript'],
   parser,
 })
 ```

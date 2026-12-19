@@ -9,7 +9,7 @@ const SIDEBAR = [
   { title: 'Getting started', ids: ['quick-start', 'migrate-from-shiki'] },
   {
     title: 'Highlighter',
-    ids: ['languages-and-themes', 'dark-mode', 'transformers', 'options'],
+    ids: ['languages-and-themes', 'dark-mode', 'transformers'],
   },
   { title: 'Lezer grammars', ids: ['parse-code', 'codemirror', 'prosemirror'] },
 ]
