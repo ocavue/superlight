@@ -1,0 +1,40 @@
+---
+import * as stylex from '@stylexjs/stylex'
+
+import type { docGroups } from '../lib/docs.ts'
+import { focus } from '../styles/shared.ts'
+import { docsNavStyles as styles } from './DocsNav.styles.ts'
+import Icon from './Icon.astro'
+
+interface Props {
+  groups: typeof docGroups
+  current: string
+}
+
+const { groups, current } = Astro.props
+---
+
+<button type="button" popovertarget="docs-nav" {...stylex.props(styles.button, focus.outer)}>
+  <Icon name="list" size="sm" />
+  All docs
+</button>
+<nav id="docs-nav" popover aria-label="Docs" {...stylex.props(styles.nav)}>
+  {groups.map((group) => (
+    <section {...stylex.props(styles.group)}>
+      <h2 {...stylex.props(styles.groupTitle)}>{group.title}</h2>
+      <ul {...stylex.props(styles.list)}>
+        {group.docs.map((doc) => (
+          <li>
+            <a
+              href={`/docs/${doc.id}/`}
+              aria-current={doc.id === current ? 'page' : undefined}
+              {...stylex.props(styles.link, focus.inset)}
+            >
+              {doc.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</nav>
