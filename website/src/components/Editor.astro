@@ -12,13 +12,14 @@ interface Props {
   tree: Tree
   label: string
   bare?: boolean
+  xstyle?: stylex.StyleXStyles
 }
 
-const { text, tree, label, bare = false } = Astro.props
+const { text, tree, label, bare = false, xstyle } = Astro.props
 const layer = [styles.layer, bare && styles.bareLayer]
 ---
 
-<lg-editor {...stylex.props(styles.code)}>
+<lg-editor {...stylex.props(styles.code, xstyle)}>
   {!bare && (
     <div aria-hidden="true" data-gutter {...stylex.props(styles.gutter)}>
       {renderLineNumbers(text.split('\n').length)}

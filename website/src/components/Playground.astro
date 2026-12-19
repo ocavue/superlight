@@ -23,9 +23,7 @@ import TreePath from './TreePath.astro'
       <ParseInfo />
       <ResetButton />
     </div>
-    <div {...stylex.props(styles.scroller)}>
-      <Editor text="" tree={Tree.empty} label="Code" />
-    </div>
+    <Editor text="" tree={Tree.empty} label="Code" xstyle={styles.editor} />
   </div>
 
   <SplitHandle label="Resize syntax tree" />

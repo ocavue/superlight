@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex'
 
+import { editor } from '../styles/editor.stylex.ts'
 import { media } from '../styles/media.stylex.ts'
 import {
   colors,
@@ -51,6 +52,13 @@ export const playgroundStyles = stylex.create({
   },
   editorPane: {
     minHeight: '60dvh',
+  },
+  editor: {
+    flexGrow: 1,
+    minHeight: 0,
+    overflowY: { default: 'hidden', [media.wide]: 'auto' },
+    scrollbarWidth: 'thin',
+    scrollbarColor: `color-mix(in srgb, ${editor.fg} 25%, transparent) transparent`,
   },
   inspector: {
     borderColor: colors.border,
