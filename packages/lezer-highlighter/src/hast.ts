@@ -12,6 +12,7 @@ import type {
 } from './types.ts'
 import { addClassToHast, FontStyle } from './utils.ts'
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/highlight/_get-transformers.ts#L9-L20
 export function sortTransformers(transformers: Transformer[] = []): Transformer[] {
   return [
     ...transformers.filter((transformer) => transformer.enforce === 'pre'),
@@ -50,6 +51,7 @@ export function hasLineDecoration(token: Pick<ThemedToken, 'fontStyle'>): boolea
   return ((token.fontStyle ?? 0) & LINE_DECORATION) !== 0
 }
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/highlight/_internal.ts#L76-L134
 /**
  * Merges every whitespace token into the next token of the line, except into
  * a token with an underline or a strikethrough.
@@ -83,6 +85,7 @@ function mergeWhitespaceTokens(tokens: ThemedToken[][]): ThemedToken[][] {
   })
 }
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/highlight/code-to-hast.ts#L134-L158
 /**
  * Returns the attributes of the root `<pre>` element.
  */
@@ -117,6 +120,7 @@ function createElement(
   return { type: 'element', tagName, properties, children }
 }
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/highlight/code-to-hast.ts#L28-L375
 export function codeToHast(
   highlighterContext: HighlighterContext,
   code: string,

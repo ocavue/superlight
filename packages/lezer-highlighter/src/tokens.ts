@@ -42,6 +42,7 @@ const NO_PROPS: TokenProps = {}
 
 type AnyThemeOptions = Partial<SingleThemeOptions> & Partial<MultipleThemesOptions>
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/utils/tokens.ts#L228-L249
 export function getStyleObject(style: TokenStyle): Record<string, string> {
   const css: Record<string, string> = {}
   const { color, fontStyle = FontStyle.None } = style
@@ -77,6 +78,7 @@ function joinLightDark(colors: string[], values: (string | undefined)[]): string
   return `light-dark(${values[light] || 'inherit'}, ${values[dark] || 'inherit'})`
 }
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/utils/tokens.ts#L146-L226
 /**
  * Returns the inline style of a token for several themes. The default theme
  * sets `color`. Every other value goes into a CSS variable.
@@ -111,6 +113,7 @@ function mergeStyles(
   return merged
 }
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/highlight/code-to-tokens.ts#L139-L174
 /**
  * Returns the value of `color` or `background-color` of the root element for
  * several themes.
@@ -135,6 +138,7 @@ function mergeRootColors(
   return parts.join(';')
 }
 
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/core/src/highlight/code-to-tokens.ts#L13-L137
 function resolveThemes(
   highlighterContext: HighlighterContext,
   options: AnyThemeOptions,

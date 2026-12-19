@@ -1,3 +1,4 @@
+// Follows https://github.com/shikijs/shiki/blob/v4.6.1/packages/shiki/src/langs-bundle-full.ts#L4-L1475
 /**
  * The names that Shiki accepts for each language.
  */
