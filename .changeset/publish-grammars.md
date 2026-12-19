@@ -156,7 +156,9 @@
 '@lezer-grammars/zenscript': patch
 '@lezer-grammars/zig': patch
 'lezer-grammars': patch
+'lezer-highlighter': patch
 'lezer-themes': patch
+'superlight': patch
 ---
 
 Initial release.

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "gen": {
+      "inputs": [
+        "scripts/**",
+        "$TURBO_ROOT$/grammars/*/package.json",
+        "$TURBO_ROOT$/packages/lezer-themes/src/themes.gen.ts"
+      ],
+      "outputs": ["src/*.gen.*", "src/langs/**", "src/themes/**"]
+    }
+  }
+}

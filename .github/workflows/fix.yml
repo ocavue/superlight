@@ -10,6 +10,7 @@ on:
       - 'packages/generator/**'
       - 'packages/lezer-themes/scripts/**'
       - 'packages/lezer-themes/src/themes/**'
+      - 'packages/superlight/scripts/**'
       - '**/package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'

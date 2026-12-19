@@ -9,5 +9,44 @@
     "url": "git+https://github.com/ocavue/superlight.git",
     "directory": "packages/superlight"
   },
-  "files": []
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core.ts",
+    "./langs/*": "./src/langs/*.ts",
+    "./themes/*": "./src/themes/*.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen": "node scripts/gen.ts",
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@lezer/common": "catalog:",
+    "@lezer/markdown": "catalog:",
+    "@types/hast": "catalog:",
+    "lezer-grammars": "workspace:^",
+    "lezer-highlighter": "workspace:^",
+    "lezer-themes": "workspace:^"
+  },
+  "devDependencies": {
+    "@shikijs/transformers": "catalog:",
+    "@types/node": "catalog:",
+    "hast-util-to-html": "catalog:",
+    "shiki": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./core": "./dist/core.js",
+      "./langs/*": "./dist/langs/*.js",
+      "./themes/*": "./dist/themes/*.js"
+    }
+  }
 }
