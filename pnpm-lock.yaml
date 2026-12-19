@@ -2922,6 +2922,22 @@ importers:
         specifier: 'catalog:'
         version: 8.4.3(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
 
+  grammars/jsonc:
+    dependencies:
+      '@lezer-grammars/json5':
+        specifier: workspace:^
+        version: link:../json5
+    devDependencies:
+      '@lezer-grammars/test-utils':
+        specifier: workspace:*
+        version: link:../../packages/test-utils
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.10(typescript@6.0.3)
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.3(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
+
   grammars/jsonnet:
     dependencies:
       '@lezer/common':
@@ -6387,6 +6403,9 @@ importers:
       '@lezer-grammars/json5':
         specifier: workspace:^
         version: link:../../grammars/json5
+      '@lezer-grammars/jsonc':
+        specifier: workspace:^
+        version: link:../../grammars/jsonc
       '@lezer-grammars/jsonnet':
         specifier: workspace:^
         version: link:../../grammars/jsonnet

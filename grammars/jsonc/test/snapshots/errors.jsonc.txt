@@ -1,0 +1,55 @@
+ 1 │ {
+   │ └─ "{" · punctuation
+   │    in JsonText › Object
+ 2 │   "missingColon" 1,
+   │   └────────────┤ │└─ "," · punctuation             in JsonText › Object
+   │                │ └── Number · number               in JsonText › Object › Property
+   │                │ └── ⚠                             in JsonText › Object › Property
+   │                └──── PropertyName · propertyName   in JsonText › Object › Property
+ 3 │   "afterMissingColon": 1, // a comment
+   │   └─────────────────┤│ ││ └──────────┴─ LineComment · comment         in JsonText › Object
+   │                     ││ │└────────────── "," · punctuation             in JsonText › Object
+   │                     ││ └─────────────── Number · number               in JsonText › Object › Property
+   │                     │└───────────────── ":" · punctuation             in JsonText › Object › Property
+   │                     └────────────────── PropertyName · propertyName   in JsonText › Object › Property
+ 4 │   "missingValue": ,
+   │   └────────────┤│ └─ "," · punctuation             in JsonText › Object
+   │                ││ └─ ⚠                             in JsonText › Object › Property
+   │                │└─── ":" · punctuation             in JsonText › Object › Property
+   │                └──── PropertyName · propertyName   in JsonText › Object › Property
+ 5 │   "afterMissingValue": true,
+   │   └─────────────────┤│ └──┤└─ "," · punctuation             in JsonText › Object
+   │                     ││    └── True · bool                   in JsonText › Object › Property
+   │                     │└─────── ":" · punctuation             in JsonText › Object › Property
+   │                     └──────── PropertyName · propertyName   in JsonText › Object › Property
+ 6 │   "unclosedString": "text
+   │   └──────────────┤│ └───┴─ ⚠
+   │                  │└─────── ":" · punctuation
+   │                  └──────── PropertyName · propertyName
+   │                            in JsonText › Object › Property
+ 7 │   "afterUnclosedString": "text", /* a comment */
+   │   └───────────────────┤│ └────┤│ └─────────────┴─ BlockComment · comment   in JsonText
+   │                       ││      │└───────────────── "," · punctuation        in JsonText › ⚠
+   │                       ││      └────────────────── String · string          in JsonText
+   │                       │└───────────────────────── ":" · punctuation        in JsonText › Object › ⚠
+   │                       └────────────────────────── String · string          in JsonText › Object › Property
+ 8 │   "unclosedArray": [1, 2
+   │   └─────────────┤│ │││ └─ Number · number     in JsonText › Array
+   │                 ││ ││└─── "," · punctuation   in JsonText › Array
+   │                 ││ │└──── Number · number     in JsonText › Array
+   │                 ││ └───── "[" · punctuation   in JsonText › Array
+   │                 │└─────── ":" · punctuation   in JsonText › ⚠
+   │                 └──────── String · string     in JsonText
+ 9 │   "afterUnclosedArray": [1, 2],
+   │   └──────────────────┤│ │││ ││└─ "," · punctuation   in JsonText › ⚠
+   │   │                  ││ │││ │└── "]" · punctuation   in JsonText › Array
+   │   │                  ││ │││ └─── Number · number     in JsonText › Array
+   │   │                  ││ ││└───── "," · punctuation   in JsonText › Array
+   │   │                  ││ │└────── Number · number     in JsonText › Array
+   │   │                  ││ └─────── "[" · punctuation   in JsonText › Array
+   │   │                  │└───────── ":" · punctuation   in JsonText › ⚠
+   │   │                  └────────── String · string     in JsonText
+   │   └───────────────────────────── ⚠                   in JsonText › Array
+10 │ }
+   │ └─ "}" · punctuation
+   │    in JsonText › ⚠

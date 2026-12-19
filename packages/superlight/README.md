@@ -132,7 +132,7 @@ These features of Shiki are not available:
 - The `line`, `code`, and `pre` hooks of a transformer with `structure: 'inline'`.
 - The functions `createBundledHighlighter`, `createSingletonShorthands`, `getLastGrammarState`, `codeToTokensWithThemes`, `loadLanguageSync`, `loadThemeSync`, and `getLanguage`.
 - The `ansi` language and the `aurora-x` theme.
-- These language names: `ahk2`, `angular-ts`, `desktop`, `fortran-fixed-form`, `glimmer-js`, `glimmer-ts`, `jsonc`, `jsonl`, `mips`, `nextflow-groovy`, `objective-cpp`, `plsql`, `riscv`, `systemd`, `ts-tags`, `verilog`, and `vue-html`.
+- These language names: `ahk2`, `angular-ts`, `desktop`, `fortran-fixed-form`, `glimmer-js`, `glimmer-ts`, `jsonl`, `mips`, `nextflow-groovy`, `objective-cpp`, `plsql`, `riscv`, `systemd`, `ts-tags`, `verilog`, and `vue-html`.
 
 ## License
 

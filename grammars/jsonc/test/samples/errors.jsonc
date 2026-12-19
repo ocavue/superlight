@@ -1,0 +1,10 @@
+{
+  "missingColon" 1,
+  "afterMissingColon": 1, // a comment
+  "missingValue": ,
+  "afterMissingValue": true,
+  "unclosedString": "text
+  "afterUnclosedString": "text", /* a comment */
+  "unclosedArray": [1, 2
+  "afterUnclosedArray": [1, 2],
+}

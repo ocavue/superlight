@@ -109,7 +109,6 @@ describe('bundled languages', () => {
     'glimmer-ts',
     'gjs',
     'gts',
-    'jsonc',
     'jsonl',
     'mips',
     'mipsasm',

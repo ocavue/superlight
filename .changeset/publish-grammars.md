@@ -31,6 +31,7 @@
 '@lezer-grammars/jison': patch
 '@lezer-grammars/json': patch
 '@lezer-grammars/json5': patch
+'@lezer-grammars/jsonc': patch
 '@lezer-grammars/jsonnet': patch
 '@lezer-grammars/jssm': patch
 '@lezer-grammars/jsx': patch

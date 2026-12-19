@@ -150,6 +150,7 @@ export type BundledLanguage =
   | 'jison'
   | 'json'
   | 'json5'
+  | 'jsonc'
   | 'jsonnet'
   | 'jssm'
   | 'fsl'
@@ -856,6 +857,11 @@ export const bundledLanguagesInfo: BundledLanguageInfo[] = [
     id: 'json5',
     name: 'JSON5',
     import: () => import('./langs/json5.ts'),
+  },
+  {
+    id: 'jsonc',
+    name: 'JSONC',
+    import: () => import('./langs/jsonc.ts'),
   },
   {
     id: 'jsonnet',

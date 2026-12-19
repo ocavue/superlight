@@ -1,0 +1,104 @@
+ 1 │ // Editor settings for this workspace
+   │ └───────────────────────────────────┴─ LineComment · comment
+   │                                        in JsonText
+ 2 │ {
+   │ └─ "{" · punctuation
+   │    in JsonText › Object
+ 3 │   "editor.tabSize": 2,
+   │   └──────────────┤│ │└─ "," · punctuation             in JsonText › Object
+   │                  ││ └── Number · number               in JsonText › Object › Property
+   │                  │└──── ":" · punctuation             in JsonText › Object › Property
+   │                  └───── PropertyName · propertyName   in JsonText › Object › Property
+ 4 │   "editor.formatOnSave": true,
+   │   └───────────────────┤│ └──┤└─ "," · punctuation             in JsonText › Object
+   │                       ││    └── True · bool                   in JsonText › Object › Property
+   │                       │└─────── ":" · punctuation             in JsonText › Object › Property
+   │                       └──────── PropertyName · propertyName   in JsonText › Object › Property
+ 5 │   "editor.rulers": [80, 100],
+   │   └─────────────┤│ │└┤│ └─┤│└─ "," · punctuation             in JsonText › Object
+   │                 ││ │ ││   │└── "]" · punctuation             in JsonText › Object › Property › Array
+   │                 ││ │ ││   └─── Number · number               in JsonText › Object › Property › Array
+   │                 ││ │ │└─────── "," · punctuation             in JsonText › Object › Property › Array
+   │                 ││ │ └──────── Number · number               in JsonText › Object › Property › Array
+   │                 ││ └────────── "[" · punctuation             in JsonText › Object › Property › Array
+   │                 │└──────────── ":" · punctuation             in JsonText › Object › Property
+   │                 └───────────── PropertyName · propertyName   in JsonText › Object › Property
+ 6 │   "editor.fontFamily": "\"Fira Code\", monospace",
+   │   └─────────────────┤│ └────────────────────────┤└─ "," · punctuation             in JsonText › Object
+   │                     ││                          └── String · string               in JsonText › Object › Property
+   │                     │└───────────────────────────── ":" · punctuation             in JsonText › Object › Property
+   │                     └────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property
+ 7 │
+ 8 │   /* Files that the explorer hides */
+   │   └─────────────────────────────────┴─ BlockComment · comment
+   │                                        in JsonText › Object
+ 9 │   "files.exclude": {
+   │   └─────────────┤│ └─ "{" · punctuation             in JsonText › Object › Property › Object
+   │                 │└─── ":" · punctuation             in JsonText › Object › Property
+   │                 └──── PropertyName · propertyName   in JsonText › Object › Property
+10 │     "**/node_modules": true,
+   │     └───────────────┤│ └──┤└─ "," · punctuation             in JsonText › Object › Property › Object
+   │                     ││    └── True · bool                   in JsonText › Object › Property › Object › Property
+   │                     │└─────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │                     └──────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+11 │     "**/dist": true,
+   │     └───────┤│ └──┤└─ "," · punctuation             in JsonText › Object › Property › Object
+   │             ││    └── True · bool                   in JsonText › Object › Property › Object › Property
+   │             │└─────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │             └──────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+12 │     "**/.env": false, // show the local environment
+   │     └───────┤│ └───┤│ └───────────────────────────┴─ LineComment · comment         in JsonText › Object › Property › Object
+   │             ││     │└─────────────────────────────── "," · punctuation             in JsonText › Object › Property › Object
+   │             ││     └──────────────────────────────── False · bool                  in JsonText › Object › Property › Object › Property
+   │             │└────────────────────────────────────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │             └─────────────────────────────────────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+13 │   },
+   │   │└─ "," · punctuation   in JsonText › Object
+   │   └── "}" · punctuation   in JsonText › Object › Property › Object
+14 │
+15 │   // Use a bundled formatter for each language
+   │   └──────────────────────────────────────────┴─ LineComment · comment
+   │                                                 in JsonText › Object
+16 │   "[typescript]": {
+   │   └────────────┤│ └─ "{" · punctuation             in JsonText › Object › Property › Object
+   │                │└─── ":" · punctuation             in JsonText › Object › Property
+   │                └──── PropertyName · propertyName   in JsonText › Object › Property
+17 │     "editor.defaultFormatter": "esbenp.prettier-vscode",
+   │     └───────────────────────┤│ └──────────────────────┤└─ "," · punctuation             in JsonText › Object › Property › Object
+   │                             ││                        └── String · string               in JsonText › Object › Property › Object › Property
+   │                             │└─────────────────────────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │                             └──────────────────────────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+18 │   },
+   │   │└─ "," · punctuation   in JsonText › Object
+   │   └── "}" · punctuation   in JsonText › Object › Property › Object
+19 │   "[markdown]": {
+   │   └──────────┤│ └─ "{" · punctuation             in JsonText › Object › Property › Object
+   │              │└─── ":" · punctuation             in JsonText › Object › Property
+   │              └──── PropertyName · propertyName   in JsonText › Object › Property
+20 │     "editor.wordWrap": "on",
+   │     └───────────────┤│ └──┤└─ "," · punctuation             in JsonText › Object › Property › Object
+   │                     ││    └── String · string               in JsonText › Object › Property › Object › Property
+   │                     │└─────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │                     └──────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+21 │     "editor.quickSuggestions": null,
+   │     └───────────────────────┤│ └──┤└─ "," · punctuation             in JsonText › Object › Property › Object
+   │                             ││    └── Null · keyword                in JsonText › Object › Property › Object › Property
+   │                             │└─────── ":" · punctuation             in JsonText › Object › Property › Object › Property
+   │                             └──────── PropertyName · propertyName   in JsonText › Object › Property › Object › Property
+22 │   },
+   │   │└─ "," · punctuation   in JsonText › Object
+   │   └── "}" · punctuation   in JsonText › Object › Property › Object
+23 │
+24 │   "window.zoomLevel": -0.5,
+   │   └────────────────┤│ └──┤└─ "," · punctuation             in JsonText › Object
+   │                    ││    └── Number · number               in JsonText › Object › Property
+   │                    │└─────── ":" · punctuation             in JsonText › Object › Property
+   │                    └──────── PropertyName · propertyName   in JsonText › Object › Property
+25 │   "search.maxResults": 2e4,
+   │   └─────────────────┤│ └─┤└─ "," · punctuation             in JsonText › Object
+   │                     ││   └── Number · number               in JsonText › Object › Property
+   │                     │└────── ":" · punctuation             in JsonText › Object › Property
+   │                     └─────── PropertyName · propertyName   in JsonText › Object › Property
+26 │ }
+   │ └─ "}" · punctuation
+   │    in JsonText › Object
