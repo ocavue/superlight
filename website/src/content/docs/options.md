@@ -3,6 +3,8 @@ title: Options
 description: The options of the superlight functions and the methods of a highlighter.
 ---
 
+<!--FIXME: delete the whole page. users can just read API from DTS -->
+
 ## Code options
 
 `codeToHtml` and `codeToHast` take these options. `codeToTokens` takes the options from `lang` to `cssVariablePrefix`.
