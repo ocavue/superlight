@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex'
 
+import { editor } from '../styles/editor.stylex.ts'
 import { media } from '../styles/media.stylex.ts'
 import {
   colors,
@@ -25,14 +26,14 @@ export const playgroundStyles = stylex.create({
     gap: { default: space.lg, [media.wide]: 0 },
   },
   pane: {
+    display: 'flex',
+    flexDirection: 'column',
     minWidth: 0,
     maxHeight: {
       default: 'none',
       [media.wide]: `calc(100dvh - ${sizes.header} - ${space.lg} * 2)`,
     },
-    overflowX: { default: 'clip', [media.wide]: 'hidden' },
-    overflowY: { default: 'clip', [media.wide]: 'auto' },
-    scrollbarWidth: 'thin',
+    overflow: { default: 'clip', [media.wide]: 'hidden' },
     borderWidth: sizes.hairline,
     borderStyle: 'solid',
     borderColor: { default: colors.border, ':focus-within': colors.accent },
@@ -42,8 +43,22 @@ export const playgroundStyles = stylex.create({
     transitionProperty: 'border-color',
     transitionDuration: motion.normal,
   },
+  scroller: {
+    minHeight: 0,
+    overflowX: { default: 'visible', [media.wide]: 'hidden' },
+    overflowY: { default: 'visible', [media.wide]: 'auto' },
+    scrollbarWidth: 'thin',
+    scrollbarColor: `${colors.border} transparent`,
+  },
   editorPane: {
     minHeight: '60dvh',
+  },
+  editor: {
+    flexGrow: 1,
+    minHeight: 0,
+    overflowY: { default: 'hidden', [media.wide]: 'auto' },
+    scrollbarWidth: 'thin',
+    scrollbarColor: `color-mix(in srgb, ${editor.fg} 25%, transparent) transparent`,
   },
   inspector: {
     borderColor: colors.border,
@@ -53,6 +68,7 @@ export const playgroundStyles = stylex.create({
     display: 'flex',
     position: 'sticky',
     top: { default: sizes.header, [media.wide]: 0 },
+    flexShrink: 0,
     zIndex: layers.sticky,
     alignItems: 'center',
     gap: space.sm,

@@ -19,6 +19,16 @@ function toggleTheme(): void {
   }
 }
 
+function syncTheme(event: StorageEvent): void {
+  if (event.key !== 'theme') return
+  const root = document.documentElement
+  if (event.newValue === 'light' || event.newValue === 'dark') {
+    root.dataset.theme = event.newValue
+  } else {
+    delete root.dataset.theme
+  }
+}
+
 function setupThemeToggle(host: HostElement): void {
   host.addEventListener('click', () => {
     const rect = (host.firstElementChild ?? host).getBoundingClientRect()
@@ -36,3 +46,4 @@ function setupThemeToggle(host: HostElement): void {
 class ThemeToggleElement extends defineCustomElement(setupThemeToggle, defineProps({})) {}
 
 registerCustomElement('lg-theme-toggle', ThemeToggleElement)
+window.addEventListener('storage', syncTheme)

@@ -22,10 +22,12 @@ const tree = language.parser.parse(text)
 <ul {...stylex.props(styles.grid, teaser && styles.teaser)}>
   {Astro.props.themes.map((theme, index) => (
     <li
+      data-filter-item
+      data-filter-text={`${theme.displayName} ${theme.name} ${theme.type}`.toLowerCase()}
       {...stylex.props(
         styles.cardItem,
-        teaser && index >= 4 && styles.secondColumn,
-        teaser && index >= 8 && styles.thirdColumn,
+        teaser && index >= 3 && styles.secondColumn,
+        teaser && index >= 6 && styles.thirdColumn,
       )}
     >
       <a
