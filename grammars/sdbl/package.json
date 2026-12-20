@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/sdbl",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "1C Query Language (SDBL) grammar for Lezer",
   "license": "MIT",
   "repository": {

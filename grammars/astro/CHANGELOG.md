@@ -1,5 +1,13 @@
 # @lezer-grammars/astro
 
+## 0.1.1
+
+### Patch Changes
+
+- 2145dba: Remove source maps.
+- Updated dependencies [2145dba]
+  - @lezer-grammars/less@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes

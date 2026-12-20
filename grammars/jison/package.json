@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/jison",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Jison grammar for Lezer",
   "license": "MIT",
   "repository": {

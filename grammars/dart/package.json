@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/dart",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dart grammar for Lezer",
   "license": "MIT",
   "repository": {

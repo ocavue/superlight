@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/kusto",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Kusto Query Language grammar for Lezer",
   "license": "MIT",
   "repository": {

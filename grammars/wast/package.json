@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/wast",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "WebAssembly text format grammar for Lezer",
   "license": "MIT",
   "repository": {

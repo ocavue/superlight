@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/apex",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Apex grammar for Lezer",
   "license": "MIT",
   "repository": {
