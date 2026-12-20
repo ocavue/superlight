@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/coffee",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CoffeeScript grammar for Lezer",
   "license": "MIT",
   "repository": {

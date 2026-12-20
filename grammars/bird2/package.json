@@ -1,7 +1,7 @@
 {
   "name": "@lezer-grammars/bird2",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "BIRD 2 grammar for Lezer",
   "license": "MIT",
   "repository": {
