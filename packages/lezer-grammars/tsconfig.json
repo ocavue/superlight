@@ -1,5 +1,9 @@
 {
   "extends": "@ocavue/tsconfig/es/build-tsc.json",
+  "compilerOptions": {
+    "declarationMap": false,
+    "sourceMap": false
+  },
   "references": [
     {
       "path": "../../grammars/abap/tsconfig.json"

@@ -2,6 +2,7 @@
   "extends": "@ocavue/tsconfig/es/app.json",
   "compilerOptions": {
     "allowJs": false,
+    "declarationMap": false,
     "isolatedDeclarations": true
   },
   "exclude": [
